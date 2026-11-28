@@ -70,7 +70,7 @@ public class Comet : CardFX {
             // 添加到战斗特效容器
             NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfxNode);
 
-            Entry.StarEffectController?.OnPlayCard();
+            Entry.StarEffectController?.OnCardPlayed(card);
             FmodLite.Play(HitSfxPath);
             WorldEnvironmentUtil.FullExposure(1.3f, 0.3f, 0.3f, 0.1f);
             TaskHelper.RunSafely(CardVfxUtil.ClearAfter(vfxNode, 3f));
@@ -81,60 +81,5 @@ public class Comet : CardFX {
         catch (Exception ex) {
             Entry.Logger.Warn($"[Comet] Error playing VFX: {ex.Message}");
         }
-    }
-}
-
-
-
-[HarmonyPatch]
-public static class CometPatch {
-    private static readonly MethodInfo? FromCard108 = AccessTools.Method(
-        typeof(AttackCommand),
-        nameof(AttackCommand.FromCard),
-        [typeof(CardModel), typeof(CardPlay)]);
-    private static readonly MethodInfo? FromCard107 = AccessTools.Method(
-        typeof(AttackCommand),
-        nameof(AttackCommand.FromCard),
-        [typeof(CardModel)]);
-
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(MegaCrit.Sts2.Core.Models.Cards.Comet), "OnPlay")]
-    public static bool OnPlay(
-        MegaCrit.Sts2.Core.Models.Cards.Comet __instance,
-        PlayerChoiceContext choiceContext,
-        CardPlay cardPlay,
-        ref Task __result) {
-        if (!CardFX.IsTypeEnabled<Comet>()) return true;
-        if (!LocalContext.IsMe(__instance.Owner)) return true;
-        __result = MyOnPlay(__instance, choiceContext, cardPlay);
-        return false;
-    }
-
-    private static async Task MyOnPlay(
-        MegaCrit.Sts2.Core.Models.Cards.Comet card,
-        PlayerChoiceContext choiceContext,
-        CardPlay cardPlay) {
-        ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
-        await FromCardCompat(DamageCmd.Attack(card.DynamicVars.Damage.BaseValue), card, cardPlay)
-            .Targeting(cardPlay.Target)
-            .WithNoAttackerAnim()
-            .Execute(choiceContext);
-        await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, card.DynamicVars.Weak.BaseValue, card.Owner.Creature, card);
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, card.DynamicVars.Vulnerable.BaseValue, card.Owner.Creature, card);
-    }
-
-    private static AttackCommand FromCardCompat(AttackCommand command, CardModel card, CardPlay? cardPlay) {
-        MethodInfo method = FromCard108 ?? FromCard107 ?? throw new MissingMethodException(
-            typeof(AttackCommand).FullName,
-            nameof(AttackCommand.FromCard));
-
-        object?[] args = method.GetParameters().Length == 2
-            ? [card, cardPlay]
-            : [card];
-
-        object? result = method.Invoke(command, args);
-        return result as AttackCommand
-               ?? throw new InvalidOperationException("AttackCommand.FromCard returned an unexpected result type.");
     }
 }

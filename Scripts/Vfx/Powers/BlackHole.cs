@@ -24,7 +24,7 @@ public class BlackHole : PowerFX {
     private static void SetSize(Blackhole blackHoleNode, Decimal amount) {
         var size = Mathf.Min(1.6f, ((float)amount - 3) * 0.05f + 1);
         // Entry.Logger.Info("[BlackHoleSetSize]" + size + " amount:" + amount);
-        blackHoleNode.Scale = Vector2.One * size;
+        blackHoleNode.SetStackScale(size);
     }
     
     public override void AfterAfterRemoved(Creature target) {
@@ -48,7 +48,7 @@ public static class BlackHolePatch {
     [HarmonyPatch(typeof(BlackHolePower), nameof(BlackHolePower.DealDamageToAllEnemies))]
     static void BlackholeBurst(BlackHolePower __instance) {
         if (!PowerFX.IsTypeEnabled<BlackHole>()) return;
-        if (!LocalContext.IsMe(__instance.Owner)) return;
+        if (!Setting.CanShowEffects(__instance.Owner.Player)) return;
         if (Blackhole.Blackholes.TryGetValue(__instance.Owner, out var blackhole)) {
             // Entry.Logger.Info("Blackhole Burst");
             blackhole.Burst();

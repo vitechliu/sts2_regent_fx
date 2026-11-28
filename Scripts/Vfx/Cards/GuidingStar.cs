@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace RegentFX.Scripts.Vfx.Cards;
 
-//引导之星仍然需要手动patch
+// 引导之星与彗星保留原版结算，仅跳过由自定义命中替代的飞弹。
 [CardFx(typeof(MegaCrit.Sts2.Core.Models.Cards.GuidingStar))]
 public class GuidingStar : CardFX {
     public override int StarCount => 3;
@@ -44,23 +44,18 @@ public class GuidingStar : CardFX {
         Creature? owner = card?.Owner.Creature;
         Creature? target = command._singleTarget;
         if (owner == null || target == null || command._singleTarget == null) return;
-        Entry.StarEffectController?.OnPlayCard();
+        Entry.StarEffectController?.OnCardPlayed(card);
         SfxCmd.Play("event:/sfx/characters/regent/regent_guiding_star");
         await CardVfxUtil.PlayTargetedVfx(this, card.Owner.Creature, target, nameof(GuidingStar));
     }
 }
 
 [HarmonyPatch]
-public static class GuidingStarPatch {
-    private static MethodBase TargetMethod() {
-        MethodInfo? onPlay = AccessTools.DeclaredMethod(
-            typeof(MegaCrit.Sts2.Core.Models.Cards.GuidingStar),
-            "OnPlay",
-            [typeof(PlayerChoiceContext), typeof(CardPlay)]);
-
-        return onPlay == null
-            ? throw new MissingMethodException(typeof(MegaCrit.Sts2.Core.Models.Cards.GuidingStar).FullName, "OnPlay")
-            : AccessTools.AsyncMoveNext(onPlay);
+public static class SmallMissileCardPatch {
+    private static IEnumerable<MethodBase> TargetMethods() {
+        foreach (var cardType in new[] { typeof(MegaCrit.Sts2.Core.Models.Cards.GuidingStar), typeof(MegaCrit.Sts2.Core.Models.Cards.Comet) }) {
+            yield return AccessTools.AsyncMoveNext(AccessTools.DeclaredMethod(cardType, "OnPlay", [typeof(PlayerChoiceContext), typeof(CardPlay)]));
+        }
     }
 
     [HarmonyTranspiler]
@@ -87,13 +82,13 @@ public static class GuidingStarPatch {
 
         FieldInfo? cardField = __originalMethod.DeclaringType?
             .GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)
-            .SingleOrDefault(field => field.FieldType == typeof(MegaCrit.Sts2.Core.Models.Cards.GuidingStar));
-        MethodInfo? shouldSkipVfx = AccessTools.Method(typeof(GuidingStarPatch), nameof(ShouldSkipOriginalVfx));
+            .SingleOrDefault(field => typeof(CardModel).IsAssignableFrom(field.FieldType));
+        MethodInfo? shouldSkipVfx = AccessTools.Method(typeof(SmallMissileCardPatch), nameof(ShouldSkipOriginalVfx));
 
         if (vfxStartIndex < 0 || getCreatureIndex < vfxStartIndex || createMissileIndex < getCreatureIndex ||
             waitIndex < createMissileIndex || getDynamicVarsIndex < waitIndex || attackIndex < getDynamicVarsIndex ||
             damageStartIndex < 0 || !LoadsLocal(codes[damageStartIndex]) || cardField == null || shouldSkipVfx == null) {
-            Entry.Logger.Warn("GuidingStar Transpiler未找到预期的原版特效IL，保留原逻辑");
+            Entry.Logger.Warn($"{__originalMethod.DeclaringType} Transpiler未找到预期的原版特效IL，保留原逻辑");
             return codes;
         }
 
@@ -112,8 +107,8 @@ public static class GuidingStarPatch {
         return codes;
     }
 
-    private static bool ShouldSkipOriginalVfx(MegaCrit.Sts2.Core.Models.Cards.GuidingStar card) {
-        return CardFX.IsTypeEnabled<GuidingStar>() && LocalContext.IsMe(card.Owner);
+    private static bool ShouldSkipOriginalVfx(CardModel card) {
+        return Setting.CanShowEffects(card.Owner) && CardFX.FromCard(card) != null;
     }
 
     private static int FindCall(IReadOnlyList<CodeInstruction> codes, MethodInfo? method, int startIndex = 0) {

@@ -14,17 +14,41 @@ namespace RegentFX.Scripts.Patches;
 [HarmonyPatch]
 public static class PowerTimingPatch {
 
+    internal static void RefreshTeammateEffects() {
+        var state = MegaCrit.Sts2.Core.Combat.CombatManager.Instance.DebugOnlyGetState();
+        if (state == null) return;
+        foreach (var player in state.Players) {
+            if (LocalContext.IsMe(player)) continue;
+            var owner = player.Creature;
+            if (!Setting.CanShowEffects(player) || owner.IsDead) {
+                SupermassivePatch.RemoveController(player);
+                new Vfx.Powers.BlackHole().AfterAfterRemoved(owner);
+                new PillarOfCreation().AfterAfterRemoved(owner);
+                continue;
+            }
+
+            SupermassivePatch.EnsureController(player);
+            foreach (var power in owner.Powers) {
+                if (power is BlackHolePower && !Blackhole.Blackholes.ContainsKey(owner) ||
+                    power is PillarOfCreationPower && !Pillar.Pillars.ContainsKey(owner)) {
+                    PowerFX.FromPower(power)?.BeforeBeforeApplied(owner, power.Amount);
+                }
+            }
+        }
+    }
+
     static PowerFX? checkPower(PowerModel powerModel, Creature? target = null) {
         var p = PowerFX.FromPower(powerModel);
         if (p == null) return null;
         var owner = target ?? powerModel.Owner;
         if (owner == null) return null;
-        return !LocalContext.IsMe(owner.Player) ? null : p;
+        return !Setting.CanShowEffects(owner.Player) ? null : p;
     }
     
     [HarmonyPrefix]
     [HarmonyPatch(typeof(PowerModel), nameof(PowerModel.BeforeApplied))]
     public static void BeforeBeforeAppliedPatch(PowerModel __instance, Creature target, Decimal amount) {
+        if (amount == 0 || target.IsDead) return;
         PowerFX? p = checkPower(__instance, target);
         if (p == null) return;
         p.BeforeBeforeApplied(target, amount);

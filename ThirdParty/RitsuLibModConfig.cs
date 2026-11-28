@@ -33,6 +33,7 @@ public static class RitsuLibModConfig {
         ["ExposureThreshold"] = 1,
         ["DevTestStartMode"] = false,
         ["PreloadEffects"] = true,
+        [Setting.TeammateEffectsKey] = true,
         ["DisableModSounds"] = false,
     };
 
@@ -90,6 +91,12 @@ public static class RitsuLibModConfig {
         SoundEntry.label = SimpleLocUtil.Simple("禁用mod音效", "Disable Mod Sounds");
         
         MainSection.entries.Add(SoundEntry);
+        MainSection.entries.Add(new ToggleEntry {
+            id = Setting.TeammateEffectsKey,
+            key = Setting.TeammateEffectsKey,
+            label = SimpleLocUtil.Simple("显示队友特效", "Show Teammate Effects"),
+            description = SimpleLocUtil.Simple("显示队友的出牌和能力特效，并播放配套音效。", "Show teammates' card and power effects and play their associated sounds.")
+        });
         
         var CardSection = new RLMCSection();
         CardSection.id = "cards";
@@ -201,6 +208,7 @@ public static class RitsuLibModConfig {
     public static void InvokeRitsuLibSettingAction(string key) {
         if (key == "reset_all") {
             Hot.Clear();
+            Godot.Callable.From(RegentFX.Scripts.Patches.PowerTimingPatch.RefreshTeammateEffects).CallDeferred();
             try {
                 if (File.Exists(StatePath)) File.Delete(StatePath);
             }
@@ -214,6 +222,8 @@ public static class RitsuLibModConfig {
     private static void SetCore(string key, object? value) {
         LoadIfNeeded();
         Hot[key] = JsonSerializer.SerializeToNode(value);
+        if (key == Setting.TeammateEffectsKey)
+            Godot.Callable.From(RegentFX.Scripts.Patches.PowerTimingPatch.RefreshTeammateEffects).CallDeferred();
         // Entry.Logger.Info("SetCore:" + key + "value:" + value);
     }
 

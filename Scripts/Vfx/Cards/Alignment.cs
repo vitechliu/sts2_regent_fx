@@ -53,7 +53,7 @@ public static class AlignmentPatch {
     [HarmonyPatch(typeof(MegaCrit.Sts2.Core.Models.Cards.Alignment), "OnPlay")]
     public static void OnPlay(MegaCrit.Sts2.Core.Models.Cards.Alignment __instance) {
         if (!CardFX.IsTypeEnabled<Alignment>()) return;
-        if (!LocalContext.IsMe(__instance.Owner)) return;
+        if (!Setting.CanShowEffects(__instance.Owner)) return;
         Creature owner = __instance.Owner.Creature;
         NCreature? ownerNode = NCombatRoom.Instance?.GetCreatureNode(owner);
         if (ownerNode == null) {
@@ -63,6 +63,6 @@ public static class AlignmentPatch {
             FmodLite.Play("event:/RegentFx/sfx/alignment");
             VFXUtil.PlaySimple(CardFX.FromCard(__instance).VfxScenePath, ownerNode.VfxSpawnPosition, 2f);
         }
-        Entry.StarEffectController?.OnPlayCard();
+        Entry.StarEffectController?.OnCardPlayed(__instance);
     }
 }

@@ -59,7 +59,7 @@ public static class DamageTargetPatch {
         }
 
         AttackCommand? command = AttackVfxContext.CurrentAttackCommand.Value;
-        if (command == null || !ReferenceEquals(command.ModelSource, __5) || !LocalContext.IsMe(__5.Owner)) {
+        if (command == null || !ReferenceEquals(command.ModelSource, __5) || !Setting.CanShowEffects(__5.Owner)) {
             return true;
         }
 

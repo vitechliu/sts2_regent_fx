@@ -31,7 +31,7 @@ public class PillarOfCreation : PowerFX {
     private static void SetSize(Pillar PillarOfCreationNode, Decimal amount) {
         var size = Mathf.Min(1.3f, ((float)amount - 3) * 0.04f + 1);
         // Entry.Logger.Info("[PillarOfCreationSetSize]" + size + " amount:" + amount);
-        PillarOfCreationNode.Scale = Vector2.One * size;
+        PillarOfCreationNode.SetStackScale(size);
     }
     
     public override void AfterAfterRemoved(Creature target) {
@@ -55,7 +55,7 @@ public static class PillarOfCreationPatch {
     [HarmonyPatch(typeof(PillarOfCreationPower), nameof(PillarOfCreationPower.AfterCardGeneratedForCombat))]
     static void PillarOfCreationActivate(PillarOfCreationPower __instance, Player? creator) {
         if (!PowerFX.IsTypeEnabled<PillarOfCreation>()) return;
-        if (!LocalContext.IsMe(__instance.Owner)) return;
+        if (!Setting.CanShowEffects(__instance.Owner.Player)) return;
         if (creator == null || creator.Creature != __instance.Owner)
             return;
         if (Pillar.Pillars.TryGetValue(__instance.Owner, out var PillarOfCreation)) {

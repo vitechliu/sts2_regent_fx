@@ -45,7 +45,7 @@ public class DyingStar : CardFX {
         Creature? owner = card?.Owner.Creature;
         if (owner == null) return;
         VFXUtil.ShakeAfter(0.35f, ShakeStrength.Strong, ShakeDuration.Normal);
-        Entry.StarEffectController?.OnPlayCard();
+        Entry.StarEffectController?.OnCardPlayed(card);
         await CardVfxUtil.PlayAoeVfx(this, owner, card, nameof(DyingStar));
         await VFXUtil.Wait(0.3f);
     }

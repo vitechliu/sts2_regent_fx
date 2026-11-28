@@ -60,7 +60,7 @@ public class SolarStrike : CardFX {
             var onode1 = VFXUtil.PlaySimple("res://scenes/vfx/energy/regent/regent_energy_vfx_back.tscn", onode1Pos, 3f);
             VFXUtil.ReplayAllParticles(onode1);
             container.AddChildSafely(vfxNode);
-            Entry.StarEffectController?.OnPlayCard();
+            Entry.StarEffectController?.OnCardPlayed(card);
             FmodLite.Play(HitSfxPath);
             WorldEnvironmentUtil.FullExposure(1.3f, 0.1f, 0.2f, 0.1f);
             TaskHelper.RunSafely(CardVfxUtil.ClearAfter(vfxNode, 3f));

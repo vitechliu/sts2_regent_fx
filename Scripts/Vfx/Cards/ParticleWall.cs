@@ -33,7 +33,7 @@ public static class ParticleWallPatch {
     [HarmonyPatch(typeof(MegaCrit.Sts2.Core.Models.Cards.ParticleWall), "OnPlay")]
     public static void OnPlay(MegaCrit.Sts2.Core.Models.Cards.ParticleWall __instance) {
         if (!CardFX.IsTypeEnabled<ParticleWall>()) return;
-        if (!LocalContext.IsMe(__instance.Owner)) return;
+        if (!Setting.CanShowEffects(__instance.Owner)) return;
         MyOnPlay(__instance);
     }
     
@@ -52,6 +52,6 @@ public static class ParticleWallPatch {
                 d.Scale *= 0.7f;
             }
         }
-        Entry.StarEffectController?.OnPlayCard();
+        Entry.StarEffectController?.OnCardPlayed(card);
     }
 }

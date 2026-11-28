@@ -12,9 +12,9 @@ public sealed class Supermassive : CardFX {
     public override string VfxScenePath => SupermassiveController.ScenePath;
     public override bool UseV2Patch => true;
     public override bool HasOnBeforeDamageTargeted => true;
-    public override bool RemoveHitFx => Entry.SupermassiveController?.HasReadyOrb == true;
-    public override bool ShouldDisableRegentWeaponAttack => Entry.SupermassiveController?.HasReadyOrb == true;
-    public override bool ShouldDisableRegentWeaponSFX => true;
+    public override bool RemoveHitFx => Patches.SupermassivePatch.GetController(card?.Owner)?.HasReadyOrb == true;
+    public override bool ShouldDisableRegentWeaponAttack => Patches.SupermassivePatch.GetController(card?.Owner)?.HasReadyOrb == true;
+    public override bool ShouldDisableRegentWeaponSFX => RemoveHitFx;
 
     public override Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
         Creature? target = targets.FirstOrDefault();
@@ -22,7 +22,7 @@ public sealed class Supermassive : CardFX {
             return Task.CompletedTask;
         }
 
-        Entry.SupermassiveController?.TryLaunch(target);
+        Patches.SupermassivePatch.GetController(card?.Owner)?.TryLaunch(target);
         return Task.CompletedTask;
     }
 }

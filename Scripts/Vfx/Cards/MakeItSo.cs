@@ -57,7 +57,7 @@ public class MakeItSo : CardFX {
             // 添加到战斗特效容器
             NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfxNode);
 
-            Entry.StarEffectController?.OnPlayCard();
+            Entry.StarEffectController?.OnCardPlayed(card);
             FmodLite.Play(HitSfxPath);
             FmodLite.Play("event:/RegentFx/sfx/post_magic");
             WorldEnvironmentUtil.FullExposure(1.2f, 0.1f, 0.1f, 0.1f);

@@ -65,11 +65,9 @@ public class SevenStars : CardFX {
     }
     
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
-    public override async Task OnBeforeDamage(AttackCommand command) {
-        var enemies = VFXUtil.GetHittableEnemiesFromCard(card);
-        if (enemies != null)
-            await PlayVfx(enemies);
+    public override bool HasOnBeforeDamageTargeted => true;
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
+        await PlayVfx(targets);
     }
 }
 

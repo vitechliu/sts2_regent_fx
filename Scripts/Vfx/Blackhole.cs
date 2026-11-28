@@ -104,6 +104,11 @@ public partial class Blackhole : Node2D {
     /// 剧烈律动 + 大范围屏幕扭曲
     /// 外部调用者可自行添加 ScreenShake 等额外效果
     /// </summary>
+    public void SetStackScale(float size) {
+        _baseScale = size;
+        if (!_isBursting) Scale = Vector2.One * size;
+    }
+
     public void Burst() {
         if (_isBursting) return;
 

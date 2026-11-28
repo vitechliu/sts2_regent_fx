@@ -20,7 +20,9 @@ public static class SupermassivePatch {
     [HarmonyPatch(typeof(NCombatRoom), nameof(NCombatRoom.CreateAllyNodes))]
     [HarmonyPostfix]
     public static void CreateAllyNodesPostfix() {
-        EnsureController();
+        var players = CombatManager.Instance.DebugOnlyGetState()?.Players;
+        if (players == null) return;
+        foreach (var player in players) EnsureController(player);
     }
 
     [HarmonyPatch(typeof(Hook), nameof(Hook.AfterCardGeneratedForCombat))]
@@ -30,7 +32,7 @@ public static class SupermassivePatch {
         CardModel card,
         Player? creator,
         ref Task __result) {
-        if (creator == null || !LocalContext.IsMe(creator)) return;
+        if (creator == null || !Setting.CanShowEffects(creator)) return;
         __result = NotifyAfterGenerated(__result, combatState, creator);
     }
 
@@ -52,41 +54,32 @@ public static class SupermassivePatch {
         ClearController();
     }
 
-    internal static SupermassiveController? EnsureController(Player? preferredPlayer = null) {
-        if (!CardFX.IsTypeEnabled<Supermassive>()) return null;
+    private static readonly Dictionary<Player, SupermassiveController> Controllers = new();
 
-        if (Entry.SupermassiveController != null) {
-            if (GodotObject.IsInstanceValid(Entry.SupermassiveController)) {
-                return Entry.SupermassiveController;
-            }
-            Entry.SupermassiveController = null;
-        }
+    internal static SupermassiveController? GetController(Player? owner) =>
+        owner == null ? null : Controllers.GetValueOrDefault(owner);
 
-        NCombatRoom? room = NCombatRoom.Instance;
-        Player? player = preferredPlayer ?? GetLocalPlayer();
-        if (room == null || player?.PlayerCombatState == null || player.Creature.IsDead) return null;
-        if (!LocalContext.IsMe(player)) return null;
-
-        var playerNode = room.GetCreatureNode(player.Creature);
-        if (playerNode == null || room.CombatVfxContainer == null) return null;
-
+    internal static SupermassiveController? EnsureController(Player player) {
+        var room = NCombatRoom.Instance;
+        if (!CardFX.IsTypeEnabled<Supermassive>() || !Setting.CanShowEffects(player) ||
+            room == null || player.PlayerCombatState == null || player.Creature.IsDead) return null;
+        if (Controllers.TryGetValue(player, out var existing)) return existing;
+        var node = room.GetCreatureNode(player.Creature);
+        if (node == null) return null;
         var controller = new SupermassiveController();
         room.CombatVfxContainer.AddChildSafely(controller);
-        controller.Initialize(playerNode, player);
-        Entry.SupermassiveController = controller;
+        controller.Initialize(node, player);
+        Controllers.Add(player, controller);
         return controller;
     }
 
-    private static Player? GetLocalPlayer() {
-        var players = CombatManager.Instance.DebugOnlyGetState()?.Players;
-        return players?.FirstOrDefault(LocalContext.IsMe);
+    internal static void RemoveController(Player player) {
+        if (!Controllers.Remove(player, out var controller) || !GodotObject.IsInstanceValid(controller)) return;
+        controller.ClearImmediate();
+        controller.QueueFreeSafely();
     }
 
     private static void ClearController() {
-        SupermassiveController? controller = Entry.SupermassiveController;
-        Entry.SupermassiveController = null;
-        if (controller == null || !GodotObject.IsInstanceValid(controller)) return;
-        controller.ClearImmediate();
-        controller.QueueFreeSafely();
+        foreach (var owner in Controllers.Keys.ToArray()) RemoveController(owner);
     }
 }

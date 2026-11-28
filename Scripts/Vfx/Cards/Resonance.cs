@@ -79,7 +79,7 @@ public static class ResonancePatch {
     [HarmonyPatch(typeof(MegaCrit.Sts2.Core.Models.Cards.Resonance), "OnPlay")]
     public static void OnPlay(MegaCrit.Sts2.Core.Models.Cards.Resonance __instance) {
         if (!CardFX.IsTypeEnabled<Resonance>()) return;
-        if (!LocalContext.IsMe(__instance.Owner)) return;
+        if (!Setting.CanShowEffects(__instance.Owner)) return;
         _ = MyOnPlay(__instance);
     }
     
@@ -100,7 +100,7 @@ public static class ResonancePatch {
             WorldEnvironmentUtil.TweenExposure(1f, .3f);
         }
         if (!GodotObject.IsInstanceValid(room) || room != NCombatRoom.Instance || preview != Entry.StarEffectController) return;
-        holding?.PlayStarVfx();
+        if (holding != null && ReferenceEquals(holding.card, card) && ReferenceEquals(preview?.HeldCard, holding)) holding.PlayStarVfx();
         preview?.OnCardPlayed(card);
     }
 }

@@ -13,7 +13,7 @@ using RegentFX.ThirdParty.Audio;
 namespace RegentFX.Scripts.Vfx;
 
 /// <summary>
-/// 管理本地玩家在当前战斗中的超质量体黑洞。
+/// 管理一名玩家在当前战斗中的超质量体黑洞。
 /// 所有动画均由 Tween/动画结束事件驱动，不阻塞战斗命令。
 /// </summary>
 public partial class SupermassiveController : Node2D {
@@ -59,6 +59,11 @@ public partial class SupermassiveController : Node2D {
         GlobalPosition = playerNode.GlobalPosition;
         ZAsRelative = true;
         SubscribeToPiles();
+        var count = GetGeneratedCardCount();
+        if (count > 0 && HasActiveSupermassive()) {
+            _latestScale = CalculateScale(count);
+            CreateOrb(playGrow: false);
+        }
         PickNewWanderTarget();
     }
 
@@ -198,6 +203,7 @@ public partial class SupermassiveController : Node2D {
 
         if (!CardFX.IsTypeEnabled<Cards.Supermassive>() || !HasActiveSupermassive()) {
             DismissAllVisuals();
+
         }
     }
 

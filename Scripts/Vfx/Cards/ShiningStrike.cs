@@ -57,7 +57,7 @@ public class ShiningStrike : CardFX {
             // 添加到战斗特效容器
             NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfxNode);
 
-            Entry.StarEffectController?.OnPlayCard();
+            Entry.StarEffectController?.OnCardPlayed(card);
             FmodLite.Play(HitSfxPath);
             WorldEnvironmentUtil.FullExposure(1.5f, 0.1f, 0.2f, 0.1f);
             TaskHelper.RunSafely(CardVfxUtil.ClearAfter(vfxNode, 3f));

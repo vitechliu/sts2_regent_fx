@@ -1,4 +1,7 @@
 using HarmonyLib;
+using System.Runtime.CompilerServices;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Context;
@@ -12,6 +15,8 @@ namespace RegentFX.Scripts.Patches;
 
 [HarmonyPatch]
 public static class CardAnimPatch {
+    private static readonly ConditionalWeakTable<NCreature, CardModel> HiddenWeapons = new();
+
     [ThreadStatic]
     private static AttackCommand? _resumingAttack;
     
@@ -25,26 +30,14 @@ public static class CardAnimPatch {
         AttackVfxContext.CurrentAttackCommand.Value = __instance;
         if (ReferenceEquals(_resumingAttack, __instance)) return true;
 
-        AttackVfxContext.ShouldDisableRegentWeaponAttack = false;
-        AttackVfxContext.ShouldDisableRegentWeaponSFX = false;
-        if (__instance.ModelSource == null) return true;
+        if (__instance.ModelSource is not CardModel card) return true;
         try {
-            var card = __instance.ModelSource as CardModel;
-            AttackVfxContext.CurrentModelSource = card;
             var cardFX = CardFX.FromCard(card);
-            if (cardFX == null) return true;
-            if (!cardFX.UseV2Patch) return true;
-            if (!LocalContext.IsMe(card.Owner)) return true;
-
-
-            if (cardFX.ShouldDisableRegentWeaponAttack) {
-                // Entry.Logger.Info("DisableAttack1");
-                AttackVfxContext.ShouldDisableRegentWeaponAttack = true;
-            }
-            if (cardFX.ShouldDisableRegentWeaponSFX) {
-                AttackVfxContext.ShouldDisableRegentWeaponSFX = true;
-            }
-
+            if (cardFX == null || !cardFX.UseV2Patch) return true;
+            var attacker = NCombatRoom.Instance?.GetCreatureNode(card.Owner.Creature);
+            if (attacker != null) HiddenWeapons.Remove(attacker);
+            if (!Setting.CanShowEffects(card.Owner)) return true;
+            if (attacker != null && cardFX.ShouldDisableRegentWeaponAttack) HiddenWeapons.Add(attacker, card);
             // if (cardFX.DisableAttackAnim) {
             //     __instance.WithNoAttackerAnim();
             // }
@@ -103,9 +96,9 @@ public static class CardAnimPatch {
             await originalTask;
         }
         finally {
-            AttackVfxContext.ShouldDisableRegentWeaponAttack = false;
-            AttackVfxContext.ShouldDisableRegentWeaponSFX = false;
-            AttackVfxContext.CurrentModelSource = null;
+            var attacker = NCombatRoom.Instance?.GetCreatureNode(card.Owner.Creature);
+            if (attacker != null && HiddenWeapons.TryGetValue(attacker, out var hidden) && ReferenceEquals(hidden, card))
+                HiddenWeapons.Remove(attacker);
             try {
                 Entry.StarEffectController?.OnCardPlayed(card);
             }
@@ -118,25 +111,19 @@ public static class CardAnimPatch {
     //阻止群星动画
     [HarmonyPrefix]
     [HarmonyPatch(typeof(NRegentVfx), nameof(NRegentVfx.Attack))]
-    static bool PreventRegentAnimPatch() {
-        if (AttackVfxContext.ShouldDisableRegentWeaponAttack) {
-            // Entry.Logger.Info("DisableAttack2——1");
-            // AttackVfxContext.ShouldDisableRegentWeaponAttack = false;
-            return false;
+    static bool PreventRegentAnimPatch(NRegentVfx __instance) {
+        for (var node = __instance.GetParent(); node != null; node = node.GetParent()) {
+            if (node is NCreature creature) return !HiddenWeapons.TryGetValue(creature, out _);
         }
-        // Entry.Logger.Info("DisableAttack2——2");
         return true;
     }
-    
-    
-    //阻止默认动画音效
+
     [HarmonyPrefix]
     [HarmonyPatch(typeof(SfxCmd), nameof(SfxCmd.Play), [typeof(string), typeof(float)])]
-    static bool PreventRegentSfx(string sfx, float volume) {
-        if (AttackVfxContext.ShouldDisableRegentWeaponSFX && !Setting.DisableModSounds) {
-            if (sfx == CardFX.DEFAULT_REGENT_ATTACK_SFX)
-                return false;
-        }
-        return true;
+    static bool PlayOriginalAttackSound(string sfx) {
+        if (sfx != CardFX.DEFAULT_REGENT_ATTACK_SFX || Setting.DisableModSounds) return true;
+        var source = AttackVfxContext.CurrentAttackCommand.Value?.ModelSource as CardModel;
+        return source == null || !Setting.CanShowEffects(source.Owner) ||
+               CardFX.FromCard(source) is not { UseV2Patch: true, ShouldDisableRegentWeaponSFX: true };
     }
 }

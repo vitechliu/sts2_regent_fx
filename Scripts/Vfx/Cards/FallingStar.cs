@@ -48,7 +48,7 @@ public class FallingStar : CardFX {
         Creature? owner = card?.Owner.Creature;
         Creature? target = command._singleTarget;
         if (owner == null || target == null || command._singleTarget == null) return;
-        Entry.StarEffectController?.OnPlayCard();
+        Entry.StarEffectController?.OnCardPlayed(card);
         await CardVfxUtil.PlayTargetedVfx(this, card.Owner.Creature, target, nameof(FallingStar));
     }
 }

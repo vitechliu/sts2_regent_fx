@@ -78,7 +78,7 @@ public class CrescentSpear: CardFX {
             NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfxNode);
             
 
-            Entry.StarEffectController?.OnPlayCard();
+            Entry.StarEffectController?.OnCardPlayed(card);
             FmodLite.Play(HitSFX);
             TaskHelper.RunSafely(ClearAfter(vfxNode));
             await VFXUtil.Wait(0.15f);

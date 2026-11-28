@@ -63,7 +63,7 @@ public partial class StarEffectController : Node2D {
 
     public Vector2? PopStar(CardFX fx) {
         if (_currentCardFX == null) return null;
-        if (_currentCardFX.GetType() == fx.GetType()) {
+        if (ReferenceEquals(_currentCardFX.card, fx.card)) {
             // Entry.Logger.Info("PopStarCount:" + _borrowedStars.Count);
             if (_borrowedStars.Count > 0) {
                 Star? target = _borrowedStars.FindLast(IsInstanceValid);
@@ -199,8 +199,8 @@ public partial class StarEffectController : Node2D {
         _starRingController?.ResetStarCount();
     }
 
-    public void OnCardPlayed(CardModel card) {
-        if (!ReferenceEquals(_currentCardFX?.card, card)) return;
+    public void OnCardPlayed(CardModel? card) {
+        if (card == null || !ReferenceEquals(_currentCardFX?.card, card)) return;
         OnPlayCard();
     }
 

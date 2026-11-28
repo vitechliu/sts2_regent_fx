@@ -52,6 +52,18 @@ public partial class Pillar : Node2D {
     private Tween? _fallTween;
     private Tween? _activateTween;
     private Tween? _scaleTween;
+    private float _stackScale = 1f;
+    private float _stretch = 1f;
+
+    public void SetStackScale(float size) {
+        _stackScale = size;
+        SetStretch(_stretch);
+    }
+
+    private void SetStretch(float stretch) {
+        _stretch = stretch;
+        Scale = new Vector2(_stackScale, _stackScale * stretch);
+    }
     private Tween? _glowTween;
 
     #endregion
@@ -215,7 +227,7 @@ public partial class Pillar : Node2D {
         GlobalPosition = position + new Vector2(0, -FallHeight);
 
         // 初始拉伸模拟下落速度感
-        Scale = new Vector2(1f, 1.3f);
+        SetStretch(1.3f);
 
         // 下落动画
         _fallTween = CreateTween();
@@ -227,7 +239,7 @@ public partial class Pillar : Node2D {
         _scaleTween = CreateTween();
         _scaleTween.SetTrans(Tween.TransitionType.Quad);
         _scaleTween.SetEase(Tween.EaseType.Out);
-        _scaleTween.TweenProperty(this, "scale", Vector2.One, FallDuration);
+        _scaleTween.TweenMethod(Callable.From<float>(SetStretch), 1.3f, 1f, FallDuration);
 
         _fallTween.Finished += OnLand;
     }
@@ -249,12 +261,12 @@ public partial class Pillar : Node2D {
         var bounceTween = CreateTween();
         bounceTween.SetTrans(Tween.TransitionType.Quad);
         bounceTween.SetEase(Tween.EaseType.Out);
-        bounceTween.TweenProperty(this, "scale:y", 0.85f, 0.08f);
+        bounceTween.TweenMethod(Callable.From<float>(SetStretch), 1f, 0.85f, 0.08f);
 
         bounceTween.Chain();
         bounceTween.SetTrans(Tween.TransitionType.Elastic);
         bounceTween.SetEase(Tween.EaseType.Out);
-        bounceTween.TweenProperty(this, "scale:y", 1f, 0.25f);
+        bounceTween.TweenMethod(Callable.From<float>(SetStretch), 0.85f, 1f, 0.25f);
 
         // Light 光晕快速显示
         if (_lightSprite != null) {

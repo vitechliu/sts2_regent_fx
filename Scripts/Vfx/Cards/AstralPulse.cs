@@ -64,6 +64,6 @@ public class AstralPulse : CardFX {
             VFXUtil.ReplayAllParticles(ntest);
             WorldEnvironmentUtil.TweenExposure(1f, 0.44f);
         }
-        Entry.StarEffectController?.OnPlayCard();
+        Entry.StarEffectController?.OnCardPlayed(card);
     }
 }
