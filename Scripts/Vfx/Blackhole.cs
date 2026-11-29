@@ -82,7 +82,10 @@ public partial class Blackhole : Node2D {
         _basePulseIntensity = PulseIntensity;
     }
 
+    private NCreature? _ownerNode;
+
     public override void _Process(double delta) {
+        if (GodotObject.IsInstanceValid(_ownerNode)) GlobalPosition = _ownerNode!.VfxSpawnPosition;
         float dt = (float)delta;
 
         if (_isBursting) {
@@ -276,6 +279,7 @@ public partial class Blackhole : Node2D {
                 return null;
             }
             backVfx.AddChildSafely(blackhole);
+            blackhole._ownerNode = nCreature;
             blackhole.GlobalPosition = nCreature.VfxSpawnPosition;
             blackhole.SetSize(size);
             Blackholes[creature] = blackhole;

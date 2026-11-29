@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using MegaCrit.Sts2.Core.TestSupport;
 using RegentFX.ThirdParty.Audio;
@@ -47,7 +48,8 @@ public partial class Pillar : Node2D {
     private bool _isShaking = false;
     private float _shakeTimer = 0f;
     private float _shakePhase = 0f;
-    private Vector2 _shakeBasePosition;
+    private NCreature? _ownerNode;
+    private float _fallOffset;
     private Vector2 _targetPosition;
     private Tween? _fallTween;
     private Tween? _activateTween;
@@ -136,7 +138,14 @@ public partial class Pillar : Node2D {
         }
     }
 
+    internal static Vector2 AnchorPosition(NCreature owner) =>
+        owner.GlobalPosition + new Vector2(owner.Body.Scale.X < 0 ? 130f : -130f, -50f);
+
     public override void _Process(double delta) {
+        if (GodotObject.IsInstanceValid(_ownerNode)) {
+            _targetPosition = AnchorPosition(_ownerNode!);
+        }
+        GlobalPosition = _targetPosition + Vector2.Up * _fallOffset;
         if (!_isShaking) return;
 
         float dt = (float)delta;
@@ -145,13 +154,12 @@ public partial class Pillar : Node2D {
 
         if (_shakeTimer >= ShakeDuration) {
             _isShaking = false;
-            GlobalPosition = _shakeBasePosition;
             return;
         }
 
         float offsetX = Mathf.Sin(_shakePhase) * ShakeIntensity;
         float offsetY = Mathf.Cos(_shakePhase * 1.3f) * ShakeIntensity;
-        GlobalPosition = _shakeBasePosition + new Vector2(offsetX, offsetY);
+        GlobalPosition += new Vector2(offsetX, offsetY);
     }
 
     #endregion
@@ -221,7 +229,7 @@ public partial class Pillar : Node2D {
     /// </summary>
     public void Create(Vector2 position) {
         _targetPosition = position;
-        _shakeBasePosition = position;
+        _fallOffset = FallHeight;
 
         // 起始位置：屏幕上方
         GlobalPosition = position + new Vector2(0, -FallHeight);
@@ -233,7 +241,7 @@ public partial class Pillar : Node2D {
         _fallTween = CreateTween();
         _fallTween.SetTrans(Tween.TransitionType.Expo);
         _fallTween.SetEase(Tween.EaseType.In);
-        _fallTween.TweenProperty(this, "global_position", position, FallDuration);
+        _fallTween.TweenMethod(Callable.From<float>(offset => _fallOffset = offset), FallHeight, 0f, FallDuration);
 
         // 下落过程中恢复 scale
         _scaleTween = CreateTween();
@@ -301,6 +309,7 @@ public partial class Pillar : Node2D {
             FmodLite.Play("event:/RegentFx/sfx/pillar_create");
             
             parent.AddChildSafely(pillar);
+            pillar._ownerNode = NCombatRoom.Instance?.GetCreatureNode(creature);
             pillar.Create(position);
             Pillars[creature] = pillar;
             pillar.TreeExiting += () => {
