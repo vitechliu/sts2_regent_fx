@@ -73,3 +73,17 @@ Fmod/.unsaved/
 Fmod/Assets/peaks/
 /.obsidian
 /docs
+
+# Local drafts and native atlas copies are not part of the three-effect submission.
+/RegentFX/data/reviewed/defect_orbs.webp*
+/RegentFX/data/reviewed/meteor-core.png*
+/RegentFX/data/reviewed/bombardment.json.br
+/RegentFX/data/reviewed/bomb-*.gdshader*
+/RegentFX/data/reviewed/lunar-ring.gdshader*
+/Scripts/Vfx/Cards/Bombardment.cs*
+/Scripts/Vfx/Reviewed/BombardmentFlight.cs*
+/Scripts/Vfx/Reviewed/EffectQuad.cs*
+/Scripts/Vfx/Reviewed/EndEmissionBatch.cs*
+/Scripts/Vfx/Reviewed/EndMeteor.cs*
+/Scripts/Vfx/Reviewed/EndRibbon.cs*
+/Scripts/Vfx/Reviewed/ActorPose.cs.uid

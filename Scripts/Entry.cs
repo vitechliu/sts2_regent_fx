@@ -41,7 +41,7 @@ public class Entry {
     /// </summary>
     public static readonly System.Collections.Concurrent.ConcurrentDictionary<string, PackedScene> ModSceneCache = new();
 
-    public const string VERSION = "0.5.3";
+    public const string VERSION = "0.5.14";
 
     public static bool FmodLoaded = false;
     // 初始化函数
@@ -60,7 +60,7 @@ public class Entry {
             ScriptManagerBridge.LookupScriptsInAssembly(typeof(Entry).Assembly);
             RitsuLibModConfig.SetDefaults();
             
-            if (Setting.PreloadEffects) LoadScenes();
+            if (Setting.PreloadEffects) { LoadScenes(); Patches.ReviewedCardsPatch.Preload(); }
             else Log.Warn("[RegentFX]Skipping effect scene preloading, may cause lagging.");
             Log.Info($"RegentFX Omnistar {VERSION} Load Complete![万象辉星]加载成功!");
         }
