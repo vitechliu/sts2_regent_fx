@@ -6,17 +6,21 @@
 
 Regent FX Omnistar (万象辉星) is a visual and audio enhancement mod for the Regent in **Slay the Spire 2**. It brings the Regent's card artwork to life through orbiting stars, custom casting and impact effects, persistent power effects, and FMOD sound effects.
 
-Created by **Vitech, SSSuika, and Margaritana**. The current source version is **0.5.1**.
+Created by **Vitech, SSSuika, and Margaritana**. The current local integration version is **0.5.14**.
+
+0.5.14 completes our Neutron/Convergence resource preloads through the existing entry, reuses the game's native orb atlas, and excludes inactive Bombardment draft resources from the local PCK. Original Omnistar managers, assets and gameplay timing remain unchanged.
 
 ## Features
 
 - An orbiting star ring that reflects the local Regent player's current Stars and participates in card animations.
-- Custom effects for 21 cards and 4 powers, including projectiles, beams, particles, distortion, and lighting.
+- Custom effects for 23 cards and 5 powers, including projectiles, beams, particles, distortion, and lighting.
 - FMOD sound effects, with an option to return to the game's original attack sounds.
 - Individual card and power effect toggles, adjustable light exposure, and optional effect preloading through RitsuLib.
-- Client-side presentation for multiplayer: other players do not need to install RegentFX. Star rings and persistent power effects are scoped to the local player.
+- Client-side presentation for multiplayer: other players do not need to install RegentFX. Star rings follow the local Regent. Show Teammate Effects controls teammates’ card and power effects on each client.
 
 The mod is intended to change presentation without changing card stats or game balance. Its [manifest](RegentFX.json) declares `affects_gameplay: false`.
+
+This feature branch also adds Neutron Aegis's combat-lifetime orbits and Convergence's 2.5-second ribbons. Losing Plating/Block does not cancel the orbits; playing Convergence does not enable them. See [submission notes](SUBMISSION.txt) for the original PR’s validation history. Build a local package with `pwsh tools/package.ps1 -GodotPath <Godot.NET.exe> -GameDir <game-directory>`; output goes to `dist/RegentFX` without installing over the game.
 
 ## Settings
 
@@ -26,7 +30,8 @@ The settings interface on game version `0.114` requires [RitsuLib `0.6.16` or la
 | Setting | Default | Behavior |
 | --- | --- | --- |
 | Light Exposure | `1.0` | Adjusts effect exposure from `0` to `2`; `0` disables the exposure effect. |
-| Preload Cache | On | Loads effect scenes during startup to reduce first-use stutter, at the cost of startup time and memory. Requires a game restart. |
+| Preload Cache | On | Loads effect scenes and animation data in the main menu. Entering a run waits for the preload to finish. Requires a game restart. |
+| Show Teammate Effects | On | Displays teammates’ card and power effects on this client. |
 | Disable Mod Sounds | Off | When enabled, falls back to the game's original attack sounds. |
 | Cards / Powers | All on | Enables or disables each registered card or power effect individually. |
 | Test Mode | Off | A developer setting; leave it off for normal play. |
@@ -39,10 +44,18 @@ The current source registers the following effects. Card names follow the game's
 
 | Type | Supported cards / powers |
 | --- | --- |
-| Card effects | Alignment, Astral Pulse, Big Bang, Comet, Crescent Spear, Dying Star, Falling Star, Glow, Guiding Star, Lunar Blast, Make It So, Particle Wall, Radiate, Resonance, Seven Stars, Shining Strike, Solar Strike, Stardust, Strike (Regent), Supermassive, Wrought in War |
-| Power effects | Black Hole, Genesis, Pillar of Creation, Spectrum Shift |
+| Card effects | Alignment, Astral Pulse, Big Bang, Comet, Crescent Spear, Dying Star, Falling Star, Glow, Guiding Star, Lunar Blast, Make It So, Particle Wall, Radiate, Resonance, Seven Stars, Shining Strike, Solar Strike, Stardust, Strike (Regent), Supermassive, Wrought in War, Neutron Aegis, Convergence |
+| Power effects | Black Hole, Genesis, Pillar of Creation, Spectrum Shift, Seeking Edge |
 
 Implementations are in [Scripts/Vfx/Cards](Scripts/Vfx/Cards) and [Scripts/Vfx/Powers](Scripts/Vfx/Powers).
+
+Seeking Edge attaches a five-spiked eye to the native Sovereign Blade's root. It idles half open, looks between living enemies' hit positions, and blinks naturally. Only that sword's own native attack opens the eye fully, locks its gaze and prevents blinking. The original sword, animation, particles, damage and timing remain unchanged. The Seeking Edge power toggle controls the eye. Teammates’ eyes also follow Show Teammate Effects.
+
+Assets are sized for the largest native forge scale at 1920×1080: a 480×240 static layer and 120×120 cells for the animated central globe. Static spikes are stored once. The iris retains its own base colors; the whole eye receives a softened reflection of the original same-frame light effects. See the [asset notes](RegentFX/images/seeking_edge/README.txt).
+
+0.5.13 integrates the workbench solid-sword cutout into Neutron Aegis. It reads the native sword's actual front/rear state and clips only our front ribbons, balls and glow when the sword is in front. Coverage uses the interior of the native white blade edges, opaque hilt pixels and unlit eye alpha; it excludes the outline's opaque black background, translucent glow, shine, particles and trails, with no hull expansion. One texture read at binding constructs the blade mask; frames only update transforms and material parameters, with no mask viewport. Existing orbit geometry, character layers, skin profiles and sphere joints remain intact. Both eye forms retain the same-frame native light response of 0.55. Native animation, lighting, damage and gameplay timing remain unchanged.
+
+Mesugaki_Regent 0.2.0 uses a geometry profile in the same Neutron renderer: radius 188 instead of 152, with −16°, 44° and 6° plane angles. Ball size, ribbon width, 12-second orbit period and gradient materials stay shared. Only a Regent uses the skin profile. A one-time fingerprint of the loaded skeleton selects it; an installed but overridden skin cannot activate it. Unmatched appearances keep the default geometry. Native stars, character, sword and gameplay timing remain unchanged.
 
 ## Compatibility and known issues
 
@@ -54,7 +67,7 @@ Known issues:
 
 - Persistent power effects remain in place when the sandworm drags the player.
 - Playing **Guiding Star** on the mobile port can crash the game.
-- Startup preloading can cause stutter; low-VRAM systems and integrated GPUs may crash while loading effects.
+- Preloading in the main menu can cause stutter; low-VRAM systems and integrated GPUs may crash while loading effects.
 - Background pillars can disappear during the **Vantom** encounter.
 
 For startup or memory issues, try disabling **Preload Cache** and restarting the game; this may reintroduce stutter when an effect is first used. For audio issues, enable **Disable Mod Sounds**. If FMOD bank loading fails, RegentFX also falls back to the default attack sounds automatically.
@@ -110,7 +123,7 @@ The templates contain example paths, not portable defaults. In particular, they 
 1. Open `project.godot` in the .NET editor and let resource imports finish.
 2. In **Project → Export**, add a preset for your platform and install matching export templates if prompted.
 3. Set `GodotPreset` in `env.props` to the preset's exact name. The Windows example uses `Windows`; the macOS example uses `mac`. If you name your preset `win`, use `win` in `env.props` too.
-4. Export all project resources and add `*.bank,*.txt` to the non-resource include filter so the FMOD bank and `GUIDs.txt` are included.
+4. Export all project resources and add `*.bank,*.txt,*.br` to the non-resource include filter so the FMOD bank, `GUIDs.txt`, and compressed effect curves are included.
 5. Keep **Embed Build Outputs** disabled for the C# export: the mod loads `RegentFX.dll` alongside the resource pack.
 
 ### 3. Restore and build

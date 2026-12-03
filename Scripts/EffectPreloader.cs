@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using RegentFX.Scripts.Vfx;
 using RegentFX.Scripts.Vfx.Cards;
 using RegentFX.Scripts.Vfx.Powers;
+using RegentFX.Scripts.Vfx.Reviewed;
 
 namespace RegentFX.Scripts;
 
@@ -83,6 +84,14 @@ internal static class EffectPreloader {
                 throw new InvalidOperationException($"Could not preload {path}: {status}");
             }
             Entry.ModSceneCache[path] = scene;
+        }
+        // A missing optional effect must not prevent the game from entering a run.
+        foreach (var load in new Func<Task>[] { NeutronOrbit.PreloadAsync, ConvergenceFlight.PreloadAsync }) {
+            try {
+                await load();
+            } catch (Exception ex) {
+                Entry.Logger.Warn($"Could not preload {load.Method.DeclaringType?.Name}: {ex.Message}");
+            }
         }
         Entry.Logger.Info($"Preloaded all {paths.Count} RegentFX scenes");
     }

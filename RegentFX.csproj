@@ -6,7 +6,7 @@
     <LangVersion>12.0</LangVersion>
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <Version>0.5.3</Version>
+    <Version>0.5.14</Version>
   </PropertyGroup>
   <PropertyGroup>
     <IsWindows>false</IsWindows>
@@ -55,6 +55,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Remove="Scripts\**\*.uid" />
+    <!-- Bombardment remains an authoring draft; do not register its game effect/settings. -->
+    <Compile Remove="Scripts/Vfx/Cards/Bombardment.cs" />
   </ItemGroup>
   <PropertyGroup>
     <NoWarn>$(NoWarn);MSB3270;CS0162;CS1998;CS8600;CS8602;CS8603;CS8604;CS8618;CS8620;CS8622;CS8625;CS0436</NoWarn>

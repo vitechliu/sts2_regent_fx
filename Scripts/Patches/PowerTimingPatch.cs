@@ -17,6 +17,7 @@ public static class PowerTimingPatch {
     internal static void RefreshTeammateEffects() {
         var state = MegaCrit.Sts2.Core.Combat.CombatManager.Instance.DebugOnlyGetState();
         if (state == null) return;
+        ReviewedCardsPatch.RestoreOrbits();
         foreach (var player in state.Players) {
             if (LocalContext.IsMe(player)) continue;
             var owner = player.Creature;
