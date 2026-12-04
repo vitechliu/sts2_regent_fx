@@ -4,11 +4,15 @@
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3747497501) · [RitsuLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3747602295) · [Changelog](CHANGELOG_EN.md)
 
-Regent FX Omnistar (万象辉星) is a visual and audio enhancement mod for the Regent in **Slay the Spire 2**. It brings the Regent's card artwork to life through orbiting stars, custom casting and impact effects, persistent power effects, and FMOD sound effects.
+Regent FX Omnistar (万象辉星) is a visual and audio enhancement mod
 
-Created by **Vitech, SSSuika, and Margaritana**. The current local integration version is **0.5.14**.
+Created by **Vitech, SSSuika, and Margaritana**. 
 
-0.5.14 completes our Neutron/Convergence resource preloads through the existing entry, reuses the game's native orb atlas, and excludes inactive Bombardment draft resources from the local PCK. Original Omnistar managers, assets and gameplay timing remain unchanged.
+### Temp notes
+
+The current local integration version is **0.6.0**.
+
+0.6.0 completes our Neutron/Convergence resource preloads through the existing entry, reuses the game's native orb atlas, and excludes inactive Bombardment draft resources from the local PCK. Original Omnistar managers, assets and gameplay timing remain unchanged.
 
 ## Features
 

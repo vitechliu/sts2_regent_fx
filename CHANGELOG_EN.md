@@ -10,14 +10,6 @@ Mainly used to provide a mod setting interface for adjusting parameters
 
 **Changelog**
 
-**0.5.14 — page feature-branch test build (unreleased)**
-
-- Add Seeking Edge's five-spike tracking eye, persistent Neutron Aegis orbits, and Convergence ribbons.
-- Preserve native card stats and attack/play timings; the Bombardment draft is excluded.
-- Use the existing preload/settings entry, share native orb and Omnistar star textures, and exclude local duplicate assets.
-- Resource loading/reuse and instance cleanup were exercised in game 0.111.1 and 0.114.0. See SUBMISSION.txt for the exact verification scope.
-- This is a local test identifier; the upstream maintainer chooses the official release version after merge.
-
 **0.5.0**
 - Added vfx to cards and abilities:[Shining Strike], [Solar Strike], [Comet], [Supermassive], and [Radiate]
 - Fixed the bug where the [Pillar Of Creation] effect was also triggered when other players generated cards
