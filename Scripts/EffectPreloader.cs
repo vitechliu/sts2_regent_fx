@@ -103,7 +103,7 @@ internal static class EffectPreloader {
 
     private static async Task WarmLayeredMaterials(SceneTree tree) {
         if (DisplayServer.GetName() == "headless") return;
-        // First use of these two canvas shaders can compile a pipeline on the combat frame.
+        // First use of a custom canvas shader can compile a pipeline on the combat frame.
         var viewport = new SubViewport {
             Size = new Vector2I(16, 16), Disable3D = true,
             UseHdr2D = tree.Root.UseHdr2D, Msaa2D = tree.Root.Msaa2D,
@@ -111,7 +111,11 @@ internal static class EffectPreloader {
         };
         tree.Root.AddChild(viewport);
         try {
-            foreach (var path in new[] { "res://RegentFX/scenes/vfx/crescent_spear.tscn", "res://RegentFX/scenes/vfx/dying_star.tscn" }) {
+            foreach (var path in new[] {
+                "res://RegentFX/scenes/vfx/crescent_spear.tscn",
+                "res://RegentFX/scenes/vfx/dying_star.tscn",
+                "res://RegentFX/scenes/vfx/spectrum_shift.tscn"
+            }) {
                 if (!Entry.ModSceneCache.TryGetValue(path, out var packed)) continue;
                 var source = packed.Instantiate();
                 try {

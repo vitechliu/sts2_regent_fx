@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7gsjxf3g4v6a"
-path="res://.godot/imported/f0031.png-43c25fc3b1a0499a6f067785c60c2592.ctex"
+uid="uid://dusrmyrx64w5r"
+path="res://.godot/imported/glyphs.png-94d6112e098d7d2a455e1f753d2e61c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://RegentFX/frames/spectrum_shift/f0031.png"
-dest_files=["res://.godot/imported/f0031.png-43c25fc3b1a0499a6f067785c60c2592.ctex"]
+source_file="res://RegentFX/vfx/spectrum_shift/glyphs.png"
+dest_files=["res://.godot/imported/glyphs.png-94d6112e098d7d2a455e1f753d2e61c3.ctex"]
 
 [params]
 
