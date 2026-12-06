@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://blb5174af5y8m"
-path="res://.godot/imported/fn0030.png-739240de4051ff17b53c6f92cfd3fbef.ctex"
+uid="uid://5lyqlenl0a54"
+path="res://.godot/imported/glyphs.png-43117ddc4f1704977dd32baa1bd406f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://RegentFX/frames/wrought_in_war/fn0030.png"
-dest_files=["res://.godot/imported/fn0030.png-739240de4051ff17b53c6f92cfd3fbef.ctex"]
+source_file="res://RegentFX/vfx/wrought_in_war/glyphs.png"
+dest_files=["res://.godot/imported/glyphs.png-43117ddc4f1704977dd32baa1bd406f5.ctex"]
 
 [params]
 
