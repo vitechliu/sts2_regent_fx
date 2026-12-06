@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8y3phlfku6v2"
-path="res://.godot/imported/fn0017.png-8503ed4445eeca4907df883679c8b2d7.ctex"
+uid="uid://c6qb25klxnt0d"
+path="res://.godot/imported/glyphs.png-226386782ac9b380be3600d68a15c9d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://RegentFX/frames/astral_pulse/fn0017.png"
-dest_files=["res://.godot/imported/fn0017.png-8503ed4445eeca4907df883679c8b2d7.ctex"]
+source_file="res://RegentFX/vfx/astral_pulse/glyphs.png"
+dest_files=["res://.godot/imported/glyphs.png-226386782ac9b380be3600d68a15c9d1.ctex"]
 
 [params]
 
