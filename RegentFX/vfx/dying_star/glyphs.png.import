@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ovk148ly2cbp"
-path="res://.godot/imported/fn0039.png-f7ce04e3b8976603d99de1c70d161d93.ctex"
+uid="uid://gv4yswgrmswl"
+path="res://.godot/imported/glyphs.png-19498ddaa0748bc6509bcea2042cf438.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://RegentFX/frames/dying_star/fn0039.png"
-dest_files=["res://.godot/imported/fn0039.png-f7ce04e3b8976603d99de1c70d161d93.ctex"]
+source_file="res://RegentFX/vfx/dying_star/glyphs.png"
+dest_files=["res://.godot/imported/glyphs.png-19498ddaa0748bc6509bcea2042cf438.ctex"]
 
 [params]
 
