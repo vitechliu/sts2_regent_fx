@@ -93,6 +93,53 @@ internal static class EffectPreloader {
                 Entry.Logger.Warn($"Could not preload {load.Method.DeclaringType?.Name}: {ex.Message}");
             }
         }
+        try {
+            await WarmLayeredMaterials(tree);
+        } catch (Exception ex) {
+            Entry.Logger.Warn($"Could not warm layered effect materials: {ex.Message}");
+        }
         Entry.Logger.Info($"Preloaded all {paths.Count} RegentFX scenes");
+    }
+
+    private static async Task WarmLayeredMaterials(SceneTree tree) {
+        if (DisplayServer.GetName() == "headless") return;
+        // First use of these two canvas shaders can compile a pipeline on the combat frame.
+        var viewport = new SubViewport {
+            Size = new Vector2I(16, 16), Disable3D = true,
+            UseHdr2D = tree.Root.UseHdr2D, Msaa2D = tree.Root.Msaa2D,
+            RenderTargetUpdateMode = SubViewport.UpdateMode.Always
+        };
+        tree.Root.AddChild(viewport);
+        try {
+            foreach (var path in new[] { "res://RegentFX/scenes/vfx/crescent_spear.tscn", "res://RegentFX/scenes/vfx/dying_star.tscn" }) {
+                if (!Entry.ModSceneCache.TryGetValue(path, out var packed)) continue;
+                var source = packed.Instantiate();
+                try {
+                    var art = source.GetNodeOrNull<MeshInstance2D>("Artwork");
+                    var animation = source.GetNodeOrNull<AnimationPlayer>("AnimationPlayer")?.GetAnimation("cast");
+                    if (art?.Material is not ShaderMaterial material || animation == null) continue;
+                    int track = animation.FindTrack("Artwork:mesh", Animation.TrackType.Value);
+                    if (track < 0) continue;
+                    for (int key = 0; key < animation.TrackGetKeyCount(track); key++) {
+                        if (animation.TrackGetKeyValue(track, key).AsGodotObject() is not Mesh mesh) continue;
+                        var bounds = mesh.GetAabb();
+                        float scale = 12f / Mathf.Max(1f, Mathf.Max(bounds.Size.X, bounds.Size.Y));
+                        var center = bounds.GetCenter();
+                        viewport.AddChild(new MeshInstance2D {
+                            Mesh = mesh, Material = material, Texture = art.Texture, TextureFilter = art.TextureFilter,
+                            Scale = Vector2.One * scale, Position = new Vector2(8f - center.X * scale, 8f - center.Y * scale)
+                        });
+                        break;
+                    }
+                } finally {
+                    source.Free();
+                }
+            }
+            // Rendering continues independently of the visible menu and no gameplay scene enters the tree.
+            await tree.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+            await tree.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        } finally {
+            viewport.QueueFree();
+        }
     }
 }
