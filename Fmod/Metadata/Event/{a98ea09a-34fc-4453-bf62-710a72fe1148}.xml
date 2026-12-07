@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{a98ea09a-34fc-4453-bf62-710a72fe1148}">
 		<property name="name">
-			<value>spectrumshift</value>
+			<value>spectrum_shift</value>
 		</property>
 		<property name="outputFormat">
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{a4cc96ed-ebb2-45e4-a38f-eb88e0831683}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{6160240b-e79f-4832-ae66-859d67b9f8b6}</destination>
@@ -99,7 +99,7 @@
 			<destination>{15761d2a-ef3f-4bc2-a27b-19e7d5c2602a}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{8f5e61c1-1597-498e-856c-bb23f6ba61d0}</destination>
+			<destination>{c0cbbddf-ffc7-47f6-be65-780d8b95f5db}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{2172f93f-1c3e-4101-ac07-6aac7a3d1879}">

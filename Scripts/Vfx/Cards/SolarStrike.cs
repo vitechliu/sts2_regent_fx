@@ -22,7 +22,7 @@ public class SolarStrike : CardFX {
     public override bool HasOnBeforeDamage => true;
 
     public override string? VfxScenePath => "res://RegentFX/scenes/vfx/solar_strike.tscn";
-    public override string? HitSfxPath => "event:/RegentFx/sfx/Solar_Strike";
+    public override string? HitSfxPath => "event:/RegentFx/sfx/cards/solar_strike";
     public override bool HasExposureEffect => false;
     // public override bool RemoveHitFx => true;
 

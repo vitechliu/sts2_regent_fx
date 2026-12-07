@@ -39,7 +39,7 @@ public class CrescentSpear: CardFX {
     private const float SpearLength = 900f;
     private const float ScaleFactor = 1.2f;
 
-    private const string HitSFX = "event:/RegentFx/sfx/crescent_spear";
+    private const string HitSFX = "event:/RegentFx/sfx/cards/crescent_spear";
     
     private async Task PlayCrescentSpearVfx(Creature owner, Creature target) {
         if (TestMode.IsOn) {

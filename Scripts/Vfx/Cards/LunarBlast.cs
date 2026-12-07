@@ -34,8 +34,7 @@ public class LunarBlast : CardFX {
     public static string LunarScenePath => LunarScenePaths[GD.RandRange(0,  LunarScenePaths.Count - 1)];
 
     public override bool HasExposureEffect => false;
-    public override string HitSfxPath => "event:/RegentFx/sfx/lunarTest1";
-    public string HitSfxPath2 => "event:/RegentFx/sfx/lunarTest1";
+    public override string HitSfxPath => "event:/RegentFx/sfx/cards/lunar_blast";
     
     public override void HoldingCustom() {
         if (card is MegaCrit.Sts2.Core.Models.Cards.LunarBlast lb) {
@@ -96,7 +95,6 @@ public class LunarBlast : CardFX {
             NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(vfxNode);
 
             FmodLite.Play(HitSfxPath);
-            FmodLite.Play(HitSfxPath2);
 
             _ = TaskHelper.RunSafely(CardVfxUtil.ClearAfter(vfxNode, VfxClearDelay));
             await VFXUtil.Wait(0.15f);

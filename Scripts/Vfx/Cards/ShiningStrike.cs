@@ -21,7 +21,7 @@ public class ShiningStrike : CardFX {
     public override bool HasOnBeforeDamage => true;
 
     public override string? VfxScenePath => "res://RegentFX/scenes/vfx/shining_strike.tscn";
-    public override string? HitSfxPath => "event:/RegentFx/sfx/shining_strike";
+    public override string? HitSfxPath => "event:/RegentFx/sfx/cards/shining_strike";
     public override bool HasExposureEffect => false;
     // public override bool RemoveHitFx => true;
 

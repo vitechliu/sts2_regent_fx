@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{1c5232de-e271-4587-afa9-b5fcfc597228}">
 		<property name="name">
-			<value>wiw2</value>
+			<value>wrought_in_war_old</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{3d4b9890-c96e-4fbd-9525-35cfb5c701b7}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{bd20e822-60f3-45bd-ae33-0366152b77f5}</destination>
@@ -30,9 +30,6 @@
 		</relationship>
 		<relationship name="timeline">
 			<destination>{40881a98-a1e1-4198-a6ba-63f826d17661}</destination>
-		</relationship>
-		<relationship name="banks">
-			<destination>{16e8b89c-a2ee-49fd-bd4b-17c3db46c654}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{bd20e822-60f3-45bd-ae33-0366152b77f5}">
@@ -96,7 +93,7 @@
 			<value>2.0114285714285716</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{b6c7bb9e-1883-40da-8a16-bbfd223c69b1}</destination>
+			<destination>{956c41df-1957-482f-b230-bf820eb16335}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{8d5af604-7e4d-4b39-bc43-c6e25af58dff}">
@@ -116,7 +113,6 @@
 	<object class="MixerBusEffectChain" id="{c177c09d-068a-4587-b390-937505dc7013}">
 		<relationship name="effects">
 			<destination>{11b6f782-3e16-495d-b6aa-a42b9c4aaee9}</destination>
-			<destination>{1142fd80-75b4-489f-9728-5fb06ccadbd1}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0bb8c880-97ce-4bc1-8acd-2ad96942a4b5}" />
@@ -128,6 +124,5 @@
 	</object>
 	<object class="MixerBusPanner" id="{296f2831-7609-4914-bb6d-7900f657c592}" />
 	<object class="MixerBusFader" id="{11b6f782-3e16-495d-b6aa-a42b9c4aaee9}" />
-	<object class="SpatialiserEffect" id="{1142fd80-75b4-489f-9728-5fb06ccadbd1}" />
 	<object class="MixerBusFader" id="{35539c3a-2f09-43ab-8056-3b725a7039e0}" />
 </objects>

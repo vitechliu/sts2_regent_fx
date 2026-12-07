@@ -132,7 +132,7 @@ public partial class SupermassiveController : Node2D {
         container.AddChildSafely(attackOrb);
         attackOrb.GlobalTransform = globalTransform;
         
-        FmodLite.Play("event:/RegentFx/sfx/supermassive_launch", "sizelaunch", _latestScale);
+        FmodLite.Play("event:/RegentFx/sfx/cards/supermassive_launch", "sizelaunch", _latestScale);
         _flightTween?.Kill();
         _flightTween = attackOrb.CreateTween();
         _flightTween.SetTrans(Tween.TransitionType.Quad);
@@ -242,7 +242,7 @@ public partial class SupermassiveController : Node2D {
                 return;
             }
             
-            FmodLite.Play("event:/RegentFx/sfx/supermassive_create", "sizecreate", _latestScale);
+            FmodLite.Play("event:/RegentFx/sfx/cards/supermassive_create", "sizecreate", _latestScale);
             _lifecycleVersion++;
             _orb = orb;
             orb.Position = GetAnchorPosition();
@@ -288,7 +288,7 @@ public partial class SupermassiveController : Node2D {
         };
         parent.AddChildSafely(sprite);
         sprite.AnimationFinished += () => QueueFreeIfValid(sprite);
-        FmodLite.Play("event:/RegentFx/sfx/supermassive_grow", "sizegrow", _latestScale);
+        FmodLite.Play("event:/RegentFx/sfx/cards/supermassive_grow", "sizegrow", _latestScale);
         sprite.Play(animation);
     }
 

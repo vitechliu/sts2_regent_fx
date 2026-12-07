@@ -31,7 +31,7 @@ public class WroughtInWar : CardFX {
         if (targetNode == null) {
             return;
         }
-        FmodLite.Play("event:/RegentFx/sfx/wiw1");
+        FmodLite.Play("event:/RegentFx/sfx/cards/wrought_in_war");
         VFXUtil.PlaySimple(VfxScenePath, targetNode.VfxSpawnPosition);
         await VFXUtil.Wait(0.1f);
         NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Normal);

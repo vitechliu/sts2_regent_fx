@@ -71,6 +71,9 @@ Fmod/Build/
 Fmod/.user/
 Fmod/.unsaved/
 Fmod/Assets/peaks/
+Fmod/Assets/**/*.import
+Fmod/Assets/**/*.meta
+*.reapeaks
 /.obsidian
 /docs
 

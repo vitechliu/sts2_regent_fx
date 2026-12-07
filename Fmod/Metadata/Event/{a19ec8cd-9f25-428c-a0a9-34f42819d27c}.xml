@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{a19ec8cd-9f25-428c-a0a9-34f42819d27c}">
 		<property name="name">
-			<value>black_hole_1</value>
+			<value>black_hole</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{a4cc96ed-ebb2-45e4-a38f-eb88e0831683}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{e9495ef7-b7e2-4539-a4b9-b3974fc95144}</destination>
@@ -75,6 +75,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{4b415ae8-e5ec-4948-a146-72b6a7109d45}">
+		<property name="volume">
+			<value>-2.5</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{c3672478-fc88-4a2c-844c-c4af3a27f015}</destination>
 		</relationship>
@@ -104,7 +107,7 @@
 			<destination>{bb2a418b-5388-4161-98d6-cb702f021659}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{68116354-9426-4d81-9107-dd913f219b38}</destination>
+			<destination>{72ccf981-674a-456e-ab13-78e6caa5c58f}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{ce02f1a0-1c5d-4925-a5f2-f3e0b4d8df7d}">
@@ -124,7 +127,6 @@
 	<object class="MixerBusEffectChain" id="{c3672478-fc88-4a2c-844c-c4af3a27f015}">
 		<relationship name="effects">
 			<destination>{68420967-6d17-4378-a19a-29b5173bcffa}</destination>
-			<destination>{e922cfd2-8bc1-4f2f-86fb-c96f3ba3c18e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{ab945773-49b9-426b-a30a-4a94bf8fc9aa}" />
@@ -144,7 +146,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{a6b14db0-17fa-4b75-b52e-8965293cd69f}" />
 	<object class="MixerBusFader" id="{68420967-6d17-4378-a19a-29b5173bcffa}" />
-	<object class="SpatialiserEffect" id="{e922cfd2-8bc1-4f2f-86fb-c96f3ba3c18e}" />
 	<object class="AutomationCurve" id="{ff642b2e-9539-48e1-8d43-4ef785a125e9}">
 		<relationship name="parameter">
 			<destination>{ea234d50-480e-460a-bb2d-67f58f6e4c6e}</destination>

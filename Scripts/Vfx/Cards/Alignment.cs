@@ -60,7 +60,7 @@ public static class AlignmentPatch {
             Entry.Logger.Info("Could not get creature nodes for VFX");
         }
         else {
-            FmodLite.Play("event:/RegentFx/sfx/alignment");
+            FmodLite.Play("event:/RegentFx/sfx/cards/alignment");
             VFXUtil.PlaySimple(CardFX.FromCard(__instance).VfxScenePath, ownerNode.VfxSpawnPosition, 2f);
         }
         Entry.StarEffectController?.OnCardPlayed(__instance);

@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{b7551eba-e5b9-416c-b25a-32069ef3869d}">
 		<property name="name">
-			<value>Banks0_99</value>
+			<value>banks0_99</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{3d4b9890-c96e-4fbd-9525-35cfb5c701b7}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{e6e8924c-28ab-49a1-acdc-4b12a6c02400}</destination>
@@ -33,9 +33,6 @@
 		</relationship>
 		<relationship name="parameters">
 			<destination>{334a3c83-76e9-4db5-b043-36a9efbbda0c}</destination>
-		</relationship>
-		<relationship name="banks">
-			<destination>{16e8b89c-a2ee-49fd-bd4b-17c3db46c654}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{e6e8924c-28ab-49a1-acdc-4b12a6c02400}">
@@ -105,7 +102,7 @@
 			<value>1.3844897959183673</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{a5c395b1-1d70-4cb0-b702-59640686f24e}</destination>
+			<destination>{5eabd0d6-14f4-4a85-8fe3-638c5ca71085}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{e333ba0a-de9e-4807-be30-6a2d723f8b12}">
@@ -128,7 +125,6 @@
 	<object class="MixerBusEffectChain" id="{fbd52253-89fb-47a0-82e9-480f5ba88488}">
 		<relationship name="effects">
 			<destination>{814ce6e3-d9e3-4dc5-ab67-7f7e3fd58a61}</destination>
-			<destination>{2e3e6ca2-7832-4ae5-a484-d732d97eb922}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{13a744a6-c060-4edd-827c-952ae6919622}" />
@@ -140,6 +136,5 @@
 	</object>
 	<object class="MixerBusPanner" id="{e6f029dd-866b-4491-9a25-53a110416924}" />
 	<object class="MixerBusFader" id="{814ce6e3-d9e3-4dc5-ab67-7f7e3fd58a61}" />
-	<object class="SpatialiserEffect" id="{2e3e6ca2-7832-4ae5-a484-d732d97eb922}" />
 	<object class="MixerBusFader" id="{fc507304-9795-4eea-a7ec-a4a7158f59e2}" />
 </objects>

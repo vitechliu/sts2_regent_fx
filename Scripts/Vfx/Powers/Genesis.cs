@@ -28,11 +28,11 @@ public class Genesis : PowerFX {
 
     async Task PlayAnim(Vector2 pos) {
         VFXUtil.PlaySimple(VfxScenePath,pos, 4f);
-        FmodLite.Play("event:/RegentFx/sfx/genesis_1");
+        FmodLite.Play("event:/RegentFx/sfx/powers/genesis_1");
         await VFXUtil.Wait(0.5f);
         WorldEnvironmentUtil.TweenExposure(2.5f, 0.25f);
         await VFXUtil.Wait(0.25f);
-        FmodLite.Play("event:/RegentFx/sfx/genesis_2");
+        FmodLite.Play("event:/RegentFx/sfx/powers/genesis_2");
         Node2D ntest = VFXUtil.PlaySimple(DISTORTION, pos);
         WorldEnvironmentUtil.TweenExposure(1f, 0.3f);
     }

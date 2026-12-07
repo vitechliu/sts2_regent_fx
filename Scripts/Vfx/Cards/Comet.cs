@@ -32,7 +32,7 @@ public class Comet : CardFX {
     public override Vector2 TargetOffset => new(-250f, -520f);
 
     public override string VfxScenePath => "res://RegentFX/scenes/vfx/comet.tscn";
-    public override string HitSfxPath => "event:/RegentFx/sfx/Comet";
+    public override string HitSfxPath => "event:/RegentFx/sfx/cards/comet";
     public override bool HasExposureEffect => false;
     public override bool RemoveHitFx => true;
 

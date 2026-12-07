@@ -20,7 +20,7 @@ public class Stardust : CardFX {
     public override HoldingModes HoldingMode => HoldingModes.BorrowAll;
 
     public override string? VfxScenePath => "res://RegentFX/scenes/vfx/star_strike.tscn";
-    public override string? HitSfxPath => "event:/RegentFx/sfx/stardust"; 
+    public override string? HitSfxPath => "event:/RegentFx/sfx/cards/stardust";
 
     public override Vector2 CalculateTargetPosition(Vector2 basePosition, int index, int totalCount) {
         return basePosition + TargetOffset + VFXUtil.RandVec2(40f);
@@ -56,7 +56,7 @@ public class Stardust : CardFX {
             starPos = starPosD.Value + new Vector2(0f, -200f);
         }
         starPos += VFXUtil.RandVec2(200f);
-        FmodLite.Play("event:/RegentFx/sfx/stardust");
+        FmodLite.Play("event:/RegentFx/sfx/cards/stardust");
         Vector2 targetPos = targetNode.VfxSpawnPosition;
         StardustVfx.PlayStardust(starPos, targetPos);
         _ = TaskHelper.RunSafely(OnHit(room, targetPos, target));
