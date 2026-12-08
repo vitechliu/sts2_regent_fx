@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using RegentFX.Scripts.Vfx.Reviewed;
+using RegentFX.ThirdParty.Audio;
 using Fx = RegentFX.Scripts.Vfx.Cards;
 using Native = MegaCrit.Sts2.Core.Models.Cards;
 
@@ -12,8 +13,18 @@ namespace RegentFX.Scripts.Patches;
 
 [HarmonyPatch]
 public static class ReviewedCardsPatch {
+    private const string NeutronAegisSfx = "event:/RegentFx/sfx/cards/neutron_aegis";
+    private const string ConvergenceSfx = "event:/RegentFx/sfx/cards/convergence";
+
     [HarmonyPrefix, HarmonyPatch(typeof(Native.NeutronAegis), "OnPlay")]
-    private static void NeutronPlayed(Native.NeutronAegis __instance) => EnsureOrbit(__instance.Owner);
+    private static void NeutronPlayed(Native.NeutronAegis __instance) {
+        var owner = __instance.Owner;
+        EnsureOrbit(owner);
+        if (Fx.CardFX.IsTypeEnabled<Fx.NeutronAegis>() && Setting.CanShowEffects(owner) &&
+            !owner.Creature.IsDead && NCombatRoom.Instance != null) {
+            FmodLite.Play(NeutronAegisSfx);
+        }
+    }
 
     private static void EnsureOrbit(Player owner) {
         if (!Setting.CanShowEffects(owner) || owner.Creature.IsDead || NCombatRoom.Instance is not { } room) return;
@@ -49,6 +60,7 @@ public static class ReviewedCardsPatch {
         try {
             room.AddChildSafely(effect);
             effect.Initialize(actor, room);
+            FmodLite.Play(ConvergenceSfx);
         } catch (Exception ex) {
             effect.QueueFree();
             Entry.Logger.Warn($"Convergence visual: {ex}");

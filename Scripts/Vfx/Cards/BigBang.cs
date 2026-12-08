@@ -31,7 +31,7 @@ public static class BigBangPatch {
             VFXUtil.PlaySimple(CardFX.FromCard(card).VfxScenePath, ownerNode.VfxSpawnPosition, 2f);
             VFXUtil.ShakeAfter(0.3f, ShakeStrength.Strong, ShakeDuration.Normal);
             await VFXUtil.Wait( .25f);
-            FmodLite.Play("event:/RegentFx/sfx/big_bang_1");
+            FmodLite.Play("event:/RegentFx/sfx/cards/big_bang");
             WorldEnvironmentUtil.TweenExposure(3f, .15f);
             await VFXUtil.Wait( .15f);
             WorldEnvironmentUtil.TweenExposure(1f, .4f);

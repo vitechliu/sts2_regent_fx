@@ -115,7 +115,7 @@ public partial class Blackhole : Node2D {
     public void Burst() {
         if (_isBursting) return;
 
-        FmodLite.Play("event:/RegentFx/sfx/black_hole_1");
+        FmodLite.Play("event:/RegentFx/sfx/powers/black_hole");
 
         _isBursting = true;
         _burstTimer = 0f;

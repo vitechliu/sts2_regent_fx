@@ -5,10 +5,10 @@
 			<value>pillar_create</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{a4cc96ed-ebb2-45e4-a38f-eb88e0831683}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{eeab1a36-5077-4cdc-a783-c8dc9172a8ac}</destination>
@@ -93,7 +93,7 @@
 			<value>2.8473469387755102</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{8cbd7c5a-82a5-4f15-b5b8-98b21004771e}</destination>
+			<destination>{08f141f0-d239-4278-a93d-126047f2e1a1}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{dde70fac-5125-420d-8acf-b9b74322977c}">
@@ -116,7 +116,6 @@
 	<object class="MixerBusEffectChain" id="{8eb7fc55-5cf0-4364-99f5-bc7174052936}">
 		<relationship name="effects">
 			<destination>{7139ed81-2b6b-4422-891f-0eaeaa681716}</destination>
-			<destination>{a7d967d6-b187-40ad-bcfc-56c2b8c06dd9}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{9ca23f73-047a-4b37-89bd-8364ac734b5d}" />
@@ -124,19 +123,9 @@
 	<object class="MixerBusEffectChain" id="{4c388bf0-80a2-494e-8db8-5b92eebcaf1c}">
 		<relationship name="effects">
 			<destination>{3f49bf7a-36ea-48a1-abb0-2e99d21185e9}</destination>
-			<destination>{f9009f80-c4cb-47a3-9eb4-c20938c68886}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{2071a622-c48e-41c6-b73a-9cf9492ded9b}" />
 	<object class="MixerBusFader" id="{7139ed81-2b6b-4422-891f-0eaeaa681716}" />
-	<object class="SpatialiserEffect" id="{a7d967d6-b187-40ad-bcfc-56c2b8c06dd9}" />
 	<object class="MixerBusFader" id="{3f49bf7a-36ea-48a1-abb0-2e99d21185e9}" />
-	<object class="SFXReverbEffect" id="{f9009f80-c4cb-47a3-9eb4-c20938c68886}">
-		<property name="decayTime">
-			<value>3000</value>
-		</property>
-		<property name="wetLevel">
-			<value>-4</value>
-		</property>
-	</object>
 </objects>

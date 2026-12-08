@@ -4,12 +4,14 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using RegentFX.Scripts.Vfx.Powers;
+using RegentFX.ThirdParty.Audio;
 
 namespace RegentFX.Scripts.Vfx;
 
 /// <summary>Original-card eye attached to the native hilt; gameplay and sword motion stay native.</summary>
 public partial class SeekingEdgeEye : Node2D {
     public const string ScenePath = "res://RegentFX/scenes/vfx/seeking_edge_eye.tscn";
+    private const string RevealSfxPath = "event:/RegentFx/sfx/powers/seeking_edge";
     private static readonly string ToggleKey=PowerFX.GetToggleKey(typeof(SeekingEdge));
     private static readonly StringName CurvedKey="curved_rays",OpenKey="open_amount",AttackKey="attacking",GazeKey="gaze_offset",HasLightKey="has_shared_light";
     private NSovereignBladeVfx _blade = null!;
@@ -98,6 +100,10 @@ public partial class SeekingEdgeEye : Node2D {
             _revealPending = false;
             _revealStarted = true;
             _revealAge = 0;
+            if (NCombatRoom.Instance != null && !owner.IsDead
+                && Setting.CanShowEffects(_blade.Card.Owner) && Setting.ToggleEnabled(ToggleKey)) {
+                FmodLite.Play(RevealSfxPath);
+            }
         } else if (_revealStarted) {
             _revealAge += (float)delta;
         }

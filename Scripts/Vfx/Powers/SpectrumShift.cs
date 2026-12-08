@@ -28,6 +28,6 @@ public class SpectrumShift : PowerFX {
 
     async Task PlayAnim(Vector2 pos) {
         VFXUtil.PlaySimple(VfxScenePath,pos, 3f);
-        FmodLite.Play("event:/RegentFx/sfx/spectrumshift");
+        FmodLite.Play("event:/RegentFx/sfx/powers/spectrum_shift");
     }
 }

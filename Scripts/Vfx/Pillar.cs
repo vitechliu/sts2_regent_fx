@@ -176,7 +176,7 @@ public partial class Pillar : Node2D {
             _spinActive.Frame = _spinBase.Frame;
         }
 
-        FmodLite.Play("event:/RegentFx/sfx/seven_stars_hold");
+        FmodLite.Play("event:/RegentFx/sfx/cards/seven_stars_hold");
 
         // 透明度闪烁
         _activateTween = CreateTween();
@@ -262,7 +262,7 @@ public partial class Pillar : Node2D {
 
         Node2D? n = VFXUtil.PlaySimple(BurstPath, _targetPosition);
         if (n != null) n.Scale *= 3f;
-        FmodLite.Play("event:/RegentFx/sfx/pillar_burst");
+        FmodLite.Play("event:/RegentFx/sfx/powers/pillar_burst");
 
         NGame.Instance?.ScreenShake(ShakeStrength.Medium, MegaCrit.Sts2.Core.Nodes.Vfx.Utilities.ShakeDuration.Normal, 90f);
         // 落地弹性：压扁后弹回
@@ -306,7 +306,7 @@ public partial class Pillar : Node2D {
                 pillar.QueueFree();
                 return null;
             }
-            FmodLite.Play("event:/RegentFx/sfx/pillar_create");
+            FmodLite.Play("event:/RegentFx/sfx/powers/pillar_create");
             
             parent.AddChildSafely(pillar);
             pillar._ownerNode = NCombatRoom.Instance?.GetCreatureNode(creature);

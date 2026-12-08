@@ -38,7 +38,7 @@ public class Radiate : CardFX {
             Entry.Logger.Warn("[Radiate] Could not get owner creature node for converge VFX");
             return;
         }
-        FmodLite.Play("event:/RegentFx/sfx/common_hold_3");
+        FmodLite.Play("event:/RegentFx/sfx/cards/radiate_converge");
         VFXUtil.PlaySimple(ConvergeScenePath, ownerNode.VfxSpawnPosition, 0.34f);
         await VFXUtil.Wait(ConvergeDuration);
         if (NCombatRoom.Instance == null || !GodotObject.IsInstanceValid(ownerNode)) return;
@@ -68,7 +68,7 @@ public class Radiate : CardFX {
         }
 
         Vector2 pulsePosition = ownerNode.VfxSpawnPosition + VFXUtil.RandVec2(PulsePositionJitter);
-        FmodLite.Play("event:/RegentFx/sfx/genesis_2");
+        FmodLite.Play("event:/RegentFx/sfx/cards/radiate_pulse");
         Node2D? pulse = VFXUtil.PlaySimple(PulseScenePath, pulsePosition, PulseLifetime);
         if (pulse != null) {
             pulse.RotationDegrees = (float)GD.RandRange(

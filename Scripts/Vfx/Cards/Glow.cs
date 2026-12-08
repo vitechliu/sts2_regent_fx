@@ -28,7 +28,7 @@ public static class GlowPatch {
         MegaCrit.Sts2.Core.Models.Cards.Glow card) {
         NCreature? ownerNode = NCombatRoom.Instance?.GetCreatureNode(card.Owner.Creature);
         if (ownerNode != null) {
-            FmodLite.Play("event:/RegentFx/sfx/glow");
+            FmodLite.Play("event:/RegentFx/sfx/cards/glow");
             VFXUtil.PlaySimple(CardFX.FromCard(card).VfxScenePath, ownerNode.VfxSpawnPosition, 2f);
             await VFXUtil.Wait( .1f);
             WorldEnvironmentUtil.TweenExposure(2f, .1f);

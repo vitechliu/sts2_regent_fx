@@ -5,10 +5,10 @@
 			<value>crescent_spear</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{5b84f6d6-d6e6-4c22-8fbe-72595c843f11}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{2e59b930-c823-400d-8ce4-2b2d1b06653c}</destination>
@@ -99,12 +99,12 @@
 			<value>6</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{2c58ad65-c1cc-44eb-8aa2-327c664936bd}</destination>
+			<destination>{4ad9d113-9be0-40f6-9fa2-2c4626c8fb8f}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{a185df2a-d7e3-469d-a7ee-a6fd6927cbf4}">
 		<property name="volume">
-			<value>-6</value>
+			<value>-1.5</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -122,7 +122,6 @@
 	<object class="MixerBusEffectChain" id="{f9fbcfce-c2cf-4aab-ba38-1dd3c5de3428}">
 		<relationship name="effects">
 			<destination>{85ddf274-c2aa-43e4-991e-727107a13df7}</destination>
-			<destination>{2f4c0956-afc9-403c-a339-772976725d7a}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{b10eb537-96f8-44e3-8dcf-d795c846c185}" />
@@ -130,19 +129,9 @@
 	<object class="MixerBusEffectChain" id="{2020219d-f052-4509-856a-7efcbe8a113b}">
 		<relationship name="effects">
 			<destination>{eab2cbdc-3477-4a10-a5bd-47b0ff9ae645}</destination>
-			<destination>{c7daaaf1-4fd7-4d27-a3b7-49758160c900}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{fbc933f3-059f-45aa-9555-34e46f47874f}" />
 	<object class="MixerBusFader" id="{85ddf274-c2aa-43e4-991e-727107a13df7}" />
-	<object class="SpatialiserEffect" id="{2f4c0956-afc9-403c-a339-772976725d7a}" />
 	<object class="MixerBusFader" id="{eab2cbdc-3477-4a10-a5bd-47b0ff9ae645}" />
-	<object class="SFXReverbEffect" id="{c7daaaf1-4fd7-4d27-a3b7-49758160c900}">
-		<property name="decayTime">
-			<value>2900</value>
-		</property>
-		<property name="wetLevel">
-			<value>-3</value>
-		</property>
-	</object>
 </objects>

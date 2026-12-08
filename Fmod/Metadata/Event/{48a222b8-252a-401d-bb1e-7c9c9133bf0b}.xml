@@ -5,10 +5,10 @@
 			<value>electric_2</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{3d4b9890-c96e-4fbd-9525-35cfb5c701b7}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{d6a4c8d7-c9e4-4a89-b2ac-5116e390f089}</destination>
@@ -30,9 +30,6 @@
 		</relationship>
 		<relationship name="timeline">
 			<destination>{3844d9cb-8fb5-4a4a-9156-b55b644a5f05}</destination>
-		</relationship>
-		<relationship name="banks">
-			<destination>{16e8b89c-a2ee-49fd-bd4b-17c3db46c654}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{d6a4c8d7-c9e4-4a89-b2ac-5116e390f089}">
@@ -93,7 +90,7 @@
 			<value>2.4032653061224489</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{755b3528-bd08-40d8-8f8a-c9e61add23a6}</destination>
+			<destination>{5f851509-c8f4-4663-acf8-a7d0c211c536}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{2e5982ef-8074-4814-8084-8c6d67e5ba5f}">
@@ -116,7 +113,6 @@
 	<object class="MixerBusEffectChain" id="{7b39b7a0-6bb6-42d5-bc3f-1a1ac01cc35e}">
 		<relationship name="effects">
 			<destination>{edd6536e-d39e-4c70-a8b9-c59fb5ff1e69}</destination>
-			<destination>{6abb494c-8534-4f3d-8aca-61f705ebc104}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{bbe29b22-c494-4547-96f3-ac677aecc33f}" />
@@ -128,6 +124,5 @@
 	</object>
 	<object class="MixerBusPanner" id="{bfab0cd9-23c6-451c-bb98-e54afbf28938}" />
 	<object class="MixerBusFader" id="{edd6536e-d39e-4c70-a8b9-c59fb5ff1e69}" />
-	<object class="SpatialiserEffect" id="{6abb494c-8534-4f3d-8aca-61f705ebc104}" />
 	<object class="MixerBusFader" id="{5824a02a-1774-4234-8917-5f36f593f9d3}" />
 </objects>

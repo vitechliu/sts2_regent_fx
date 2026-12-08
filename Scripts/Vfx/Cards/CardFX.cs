@@ -103,7 +103,7 @@ public abstract class CardFX: FX {
     /// <summary>
     /// 音效路径
     /// </summary>
-    public virtual string HoldSfxPath => "event:/RegentFx/sfx/common_hold_1";
+    public virtual string HoldSfxPath => "event:/RegentFx/sfx/common/common_hold_1";
 
     /// <summary>
     /// 命中音效路径

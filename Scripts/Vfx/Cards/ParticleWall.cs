@@ -41,7 +41,7 @@ public static class ParticleWallPatch {
         MegaCrit.Sts2.Core.Models.Cards.ParticleWall card) {
         NCreature? ownerNode = NCombatRoom.Instance?.GetCreatureNode(card.Owner.Creature);
         if (ownerNode != null) {
-            FmodLite.Play("event:/RegentFx/sfx/particle_wall");
+            FmodLite.Play("event:/RegentFx/sfx/cards/particle_wall");
             Creature owner = card.Owner.Creature;
             int xFac = VFXUtil.IsCharacterFacingRight(owner) ? 1 : -1;
             Vector2 pos = ownerNode.VfxSpawnPosition +

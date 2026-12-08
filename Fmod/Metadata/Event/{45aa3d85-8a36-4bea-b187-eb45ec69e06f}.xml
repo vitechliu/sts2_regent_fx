@@ -8,7 +8,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{5b84f6d6-d6e6-4c22-8fbe-72595c843f11}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{fa87012b-d1b3-4f7e-ade2-a56fbf2e5b1b}</destination>
@@ -90,7 +90,7 @@
 			<value>1.7727291666666667</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{962c6cb9-9114-477c-9a3e-0433617f8d14}</destination>
+			<destination>{7b72bed2-ce42-4346-aa26-ebd3ee66a88a}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{01710bd5-60a6-4558-9731-20107cc1aa77}">

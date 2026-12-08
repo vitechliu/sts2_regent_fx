@@ -5,10 +5,10 @@
 			<value>common_magic_1</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{73723a74-815a-46b0-ae79-0208bbf3ead3}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{4dc3afa0-7207-4b2b-9d89-e2e47f0973f8}</destination>
@@ -93,7 +93,7 @@
 			<value>2.063673469387755</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{91387929-34dd-40eb-b7ef-fef842a97658}</destination>
+			<destination>{2a1354c8-e5a5-4b1e-a9f8-561e4c33bfb0}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{7780b7f4-ea06-4f78-9d9b-a65670c218ab}">
@@ -116,7 +116,6 @@
 	<object class="MixerBusEffectChain" id="{cdeab65d-f2c5-4d6a-a525-60e54bcc9770}">
 		<relationship name="effects">
 			<destination>{37eb5425-279b-4bf7-95c9-f133c03815ac}</destination>
-			<destination>{e91f574a-92de-4386-934b-79bd359a35e5}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{dbdbdd04-6c11-4c46-8971-952d25baa15b}" />
@@ -128,6 +127,5 @@
 	</object>
 	<object class="MixerBusPanner" id="{258a90b7-11bf-404c-94ff-13b9d5db3436}" />
 	<object class="MixerBusFader" id="{37eb5425-279b-4bf7-95c9-f133c03815ac}" />
-	<object class="SpatialiserEffect" id="{e91f574a-92de-4386-934b-79bd359a35e5}" />
 	<object class="MixerBusFader" id="{035713dd-aac5-44ac-94c7-d482ca5aabf4}" />
 </objects>

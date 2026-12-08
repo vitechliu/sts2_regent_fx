@@ -2,13 +2,13 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{48ada2fd-e816-4ad2-b65b-c7d5b2dd567b}">
 		<property name="name">
-			<value>Comet</value>
+			<value>comet</value>
 		</property>
 		<property name="outputFormat">
-			<value>2</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{c879c934-4664-4e9a-b1cd-ca6e76430ccc}</destination>
+			<destination>{5b84f6d6-d6e6-4c22-8fbe-72595c843f11}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{26f6dd29-7053-4815-a5a9-45cdd73a67c0}</destination>
@@ -112,7 +112,7 @@
 			<destination>{2b8285dd-0398-454b-a0a2-aeeca1226f26}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{f12cb803-6dda-41f6-a7c3-9d494c3855f2}</destination>
+			<destination>{daee0a42-89a7-4e1f-9a10-d9c56a60b90f}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{da5274f2-6e98-4783-baa1-fed5e7ddf0ec}">
@@ -140,7 +140,7 @@
 			<value>0.80000000000000004</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{f12cb803-6dda-41f6-a7c3-9d494c3855f2}</destination>
+			<destination>{daee0a42-89a7-4e1f-9a10-d9c56a60b90f}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{bd9baee4-4d0b-491f-982a-737cd9d4a496}">
@@ -171,7 +171,6 @@
 	<object class="MixerBusEffectChain" id="{8f80b05c-2de4-4482-9eba-ee4a6d76dea9}">
 		<relationship name="effects">
 			<destination>{e4b1c07c-8194-44da-b2e2-f3a4c43758c8}</destination>
-			<destination>{367a69d3-50b0-458f-9ec1-65d269d3fddd}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{d79244de-b3be-4002-aaad-e77a79795dd6}" />
@@ -197,7 +196,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{a6236d2e-3bf8-4547-a25b-1ff3359b5466}" />
 	<object class="MixerBusFader" id="{e4b1c07c-8194-44da-b2e2-f3a4c43758c8}" />
-	<object class="SpatialiserEffect" id="{367a69d3-50b0-458f-9ec1-65d269d3fddd}" />
 	<object class="MixerBusFader" id="{25a08120-8bad-43a5-b64f-7621e2ff8adf}" />
 	<object class="MixerBusFader" id="{fe315c97-7226-44ad-91fa-07dd3ae0142b}" />
 </objects>

@@ -90,7 +90,7 @@ public static class ResonancePatch {
         var holding = preview?.HeldCard as Resonance;
         NCreature? ownerNode = room?.GetCreatureNode(card.Owner.Creature);
         if (ownerNode != null) {
-            FmodLite.Play("event:/RegentFx/sfx/Resonance");
+            FmodLite.Play("event:/RegentFx/sfx/cards/resonance");
             await VFXUtil.Wait( .1f);
             if (room != NCombatRoom.Instance || !GodotObject.IsInstanceValid(ownerNode)) return;
             VFXUtil.PlaySimpleBack(CardFX.FromCard(card).VfxScenePath, ownerNode.VfxSpawnPosition, 2f);

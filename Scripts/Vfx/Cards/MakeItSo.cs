@@ -21,7 +21,7 @@ public class MakeItSo : CardFX {
     public override bool HasOnBeforeDamage => true;
 
     public override string? VfxScenePath => "res://RegentFX/scenes/vfx/make_it_so.tscn";
-    public override string? HitSfxPath => "event:/RegentFx/sfx/make_it_so_2";
+    public override string? HitSfxPath => "event:/RegentFx/sfx/cards/make_it_so";
     public override bool HasExposureEffect => false;
 
     public override bool RemoveHitFx => true;
@@ -59,7 +59,7 @@ public class MakeItSo : CardFX {
 
             Entry.StarEffectController?.OnCardPlayed(card);
             FmodLite.Play(HitSfxPath);
-            FmodLite.Play("event:/RegentFx/sfx/post_magic");
+            FmodLite.Play("event:/RegentFx/sfx/common/post_magic");
             WorldEnvironmentUtil.FullExposure(1.2f, 0.1f, 0.1f, 0.1f);
             TaskHelper.RunSafely(CardVfxUtil.ClearAfter(vfxNode, 3f));
             await VFXUtil.Wait(0.15f);
