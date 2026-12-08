@@ -87,6 +87,8 @@ Mesugaki_Regent 0.2.0 使用同一中子渲染器的专用几何参数：轨道�
 
 项目使用 C# 12、`Godot.NET.Sdk/4.5.1`、游戏自带的 Harmony，以及 `Krafs.Publicizer` 2.3.0。游戏程序集由本地游戏安装提供，NuGet 还原不会下载这些文件。
 
+音频开发时，在本机 `env.props` 的 `PropertyGroup` 中将 `FmodStudioCli` 设为 `fmodstudiocl` 的完整路径。构建会在 `Fmod/Build` 导出 Desktop 音频库及 GUID 映射，并将两者同步到 `RegentFX/banks`。如果已用 Studio 构建过 Desktop，也可通过 PATH 提供 `fmodstudiocl`。提交音频改动时一并提交同步后的两个文件。
+
 ### 1. 配置本机路径
 
 将当前平台的模板复制为 `env.props`，再按本机环境修改。以下命令均在仓库根目录执行。

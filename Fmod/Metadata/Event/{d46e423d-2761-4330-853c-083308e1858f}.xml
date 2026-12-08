@@ -93,10 +93,7 @@
 			<value>0.059999999999999998</value>
 		</property>
 		<property name="length">
-			<value>1.2016326530612245</value>
-		</property>
-		<property name="startOffset">
-			<value>6</value>
+			<value>3.9103541666666666</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{4ad9d113-9be0-40f6-9fa2-2c4626c8fb8f}</destination>

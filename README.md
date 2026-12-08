@@ -91,6 +91,8 @@ This is a game mod, not a standalone Godot game. Run it inside Slay the Spire 2 
 
 The project uses C# 12, `Godot.NET.Sdk/4.5.1`, Harmony from the game installation, and `Krafs.Publicizer` 2.3.0. Game assemblies are supplied by your installation, not by NuGet restore.
 
+For audio development, set `FmodStudioCli` in the `PropertyGroup` of your local `env.props` to the full path of `fmodstudiocl`. The build exports the Desktop bank and GUID map under `Fmod/Build` and copies both to `RegentFX/banks`. After a Desktop build in Studio, the build can also find `fmodstudiocl` on PATH. Commit the synchronized pair with audio changes.
+
 ### 1. Configure local paths
 
 Copy the appropriate template to `env.props` and edit it for your machine. Run commands from the repository root.

@@ -12,6 +12,13 @@ namespace RegentFX.Scripts.Vfx;
 public partial class SeekingEdgeEye : Node2D {
     public const string ScenePath = "res://RegentFX/scenes/vfx/seeking_edge_eye.tscn";
     private const string RevealSfxPath = "event:/RegentFx/sfx/powers/seeking_edge";
+    internal sealed class RevealSound {
+        private bool _played;
+
+        internal void PlayOnce() {
+            if (!_played) _played = FmodLite.Play(RevealSfxPath);
+        }
+    }
     private static readonly string ToggleKey=PowerFX.GetToggleKey(typeof(SeekingEdge));
     private static readonly StringName CurvedKey="curved_rays",OpenKey="open_amount",AttackKey="attacking",GazeKey="gaze_offset",HasLightKey="has_shared_light";
     private NSovereignBladeVfx _blade = null!;
@@ -30,7 +37,7 @@ public partial class SeekingEdgeEye : Node2D {
     private float _blinkTime = -1;
     private float _blinkDuration;
     private float _relaxTime = 1;
-    private bool _revealPending;
+    private RevealSound? _pendingReveal;
     private bool _revealStarted;
     private float _revealAge;
     public const float RevealDuration = 0.12f;
@@ -57,13 +64,15 @@ public partial class SeekingEdgeEye : Node2D {
         Visible = false;
     }
 
-    public void BeginForge() {
+    public void BeginForge() => BeginForge(null);
+
+    internal void BeginForge(RevealSound? forgeSound) {
         SyncSwordForm();
         // Power application precedes native forging. Wait for this sword's
         // actual orange glow, for both an existing sword and a newly made one.
         // Further forging must not hide or restart an already revealed eye.
         if (!_revealStarted && _blade.Card.Owner.Creature.HasPower<SeekingEdgePower>())
-            _revealPending = true;
+            _pendingReveal ??= forgeSound ?? new RevealSound();
     }
 
     public void BeginAttack(Vector2 point) {
@@ -92,17 +101,17 @@ public partial class SeekingEdgeEye : Node2D {
         var owner = _blade.Card.Owner.Creature;
         bool hasPower = owner.HasPower<SeekingEdgePower>();
         if (!hasPower) {
-            _revealPending = false;
+            _pendingReveal = null;
             _revealStarted = false;
             _revealAge = 0;
             AppearanceAlpha = 0;
-        } else if (_revealPending && _forgeGlow.Visible && _forgeGlow.Modulate.A > 0) {
-            _revealPending = false;
+        } else if (_pendingReveal is { } sound && _forgeGlow.Visible && _forgeGlow.Modulate.A > 0) {
+            _pendingReveal = null;
             _revealStarted = true;
             _revealAge = 0;
             if (NCombatRoom.Instance != null && !owner.IsDead
                 && Setting.CanShowEffects(_blade.Card.Owner) && Setting.ToggleEnabled(ToggleKey)) {
-                FmodLite.Play(RevealSfxPath);
+                sound.PlayOnce();
             }
         } else if (_revealStarted) {
             _revealAge += (float)delta;

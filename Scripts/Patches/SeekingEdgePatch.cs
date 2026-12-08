@@ -1,5 +1,6 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
@@ -10,6 +11,17 @@ namespace RegentFX.Scripts.Patches;
 [HarmonyPatch]
 public static class SeekingEdgePatch {
     private const string Container = "SpineSword/SwordBone/ScaleContainer";
+    [ThreadStatic] private static SeekingEdgeEye.RevealSound? _forgeSound;
+
+    // All blade.Forge calls for one damage increase run synchronously.
+    [HarmonyPrefix, HarmonyPatch(typeof(ForgeCmd), "IncreaseSovereignBladeDamage")]
+    private static void BeforeForgeBatch(out SeekingEdgeEye.RevealSound? __state) {
+        __state = _forgeSound;
+        _forgeSound = new();
+    }
+
+    [HarmonyFinalizer, HarmonyPatch(typeof(ForgeCmd), "IncreaseSovereignBladeDamage")]
+    private static void AfterForgeBatch(SeekingEdgeEye.RevealSound? __state) => _forgeSound = __state;
 
     public static SeekingEdgeEye? FindEye(NSovereignBladeVfx blade) =>
         blade.GetNodeOrNull<SeekingEdgeEye>(Container + "/SeekingEdgeEye");
@@ -37,7 +49,7 @@ public static class SeekingEdgePatch {
     [HarmonyPostfix]
     [HarmonyPatch(typeof(NSovereignBladeVfx), nameof(NSovereignBladeVfx.Forge))]
     private static void AfterForge(NSovereignBladeVfx __instance) =>
-        FindEye(__instance)?.BeginForge();
+        FindEye(__instance)?.BeginForge(_forgeSound);
 
     // Watch the native sword, never AttackCommand or arbitrary attack cards.
     [HarmonyPostfix]

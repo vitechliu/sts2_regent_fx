@@ -71,6 +71,17 @@
     <Folder Include="RegentFX\" />
   </ItemGroup>
 
+  <!-- FMOD authors rebuild the bank and GUID table together. Clean checkouts use the committed pair. -->
+  <Target Name="RebuildFmod" BeforeTargets="PrepareForBuild"
+          Condition="'$(FmodStudioCli)' != '' or Exists('Fmod/Build/desktop/RegentFx.bank')">
+    <PropertyGroup>
+      <FmodStudioCli Condition="'$(FmodStudioCli)' == ''">fmodstudiocl</FmodStudioCli>
+    </PropertyGroup>
+    <Exec Command="&quot;$(FmodStudioCli)&quot; -build -platforms Desktop -export-guids &quot;$(MSBuildProjectDirectory)/Fmod/STS2.fspro&quot;" />
+    <Copy SourceFiles="Fmod/Build/desktop/RegentFx.bank;Fmod/Build/GUIDs.txt"
+          DestinationFolder="RegentFX/banks" />
+  </Target>
+
   <Target Name="Copy Mod" AfterTargets="PostBuildEvent">
     <Message Text="Copying mod to Slay the Spire 2 mods folder..." Importance="high" />
     <MakeDir Directories="$(Sts2Dir)\mods\" />

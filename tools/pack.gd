@@ -42,6 +42,11 @@ func add_file(pack,resource_path,input):
         pack_failed=true
         push_error(resource_path + ": " + str(error))
 func add_tree(pack,path):
+    if path == "res://RegentFX/banks":
+        for file in ["RegentFx.bank", "GUIDs.txt"]:
+            var source=path.path_join(file)
+            add_file(pack,source,source)
+        return
     for file in DirAccess.get_files_at(path):
         var source=path.path_join(file)
         # Exclude imports before walking their destinations, so neither the

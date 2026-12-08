@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Workspace" id="{289a05dc-0a45-4ed4-8c73-95f692811720}">
 		<property name="builtBanksOutputDirectory">
-			<value>../RegentFX/banks</value>
+			<value>Build</value>
 		</property>
 		<relationship name="masterEventFolder">
 			<destination>{ebaa1a27-a00c-40d8-a27e-9a7d085900af}</destination>
