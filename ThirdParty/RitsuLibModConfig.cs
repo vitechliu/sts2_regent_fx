@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models;
 using RegentFX.Scripts;
 using RegentFX.Scripts.Vfx.Cards;
 using RegentFX.Scripts.Vfx.Powers;
@@ -34,6 +34,7 @@ public static class RitsuLibModConfig {
         ["DevTestStartMode"] = false,
         ["PreloadEffects"] = true,
         [Setting.TeammateEffectsKey] = true,
+        ["BigBangFixedDirections"] = false,
         ["DisableModSounds"] = false,
     };
 
@@ -166,6 +167,10 @@ public static class RitsuLibModConfig {
         DebugModeEntry.label = SimpleLocUtil.Simple("测试模式", "Test Mode");
         
         DebugSection.entries.Add(DebugModeEntry);
+        DebugSection.entries.Add(new ToggleEntry {
+            id = "BigBangFixedDirections", key = "BigBangFixedDirections",
+            label = SimpleLocUtil.Simple("固定大爆炸粒子方向", "Fixed Big Bang particle directions")
+        });
         DebugPage.sections.Add(DebugSection);
         
         Schema.pages.Add(DebugPage);
