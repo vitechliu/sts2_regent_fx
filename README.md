@@ -127,7 +127,7 @@ The templates contain example paths, not portable defaults. In particular, they 
 1. Open `project.godot` in the .NET editor and let resource imports finish.
 2. In **Project → Export**, add a preset for your platform and install matching export templates if prompted.
 3. Set `GodotPreset` in `env.props` to the preset's exact name. The Windows example uses `Windows`; the macOS example uses `mac`. If you name your preset `win`, use `win` in `env.props` too.
-4. Export all project resources and add `*.bank,*.txt,*.br` to the non-resource include filter so the FMOD bank, `GUIDs.txt`, and compressed effect curves are included.
+4. Export all project resources and add `*.bank,*.txt` to the non-resource include filter for the FMOD bank and `GUIDs.txt`. The DLL embeds the Neutron Aegis and Convergence animation data.
 5. Keep **Embed Build Outputs** disabled for the C# export: the mod loads `RegentFX.dll` alongside the resource pack.
 
 ### 3. Restore and build

@@ -125,7 +125,7 @@ cp env.props.example_mac env.props
 1. 使用 .NET 编辑器打开 `project.godot`，等待资源导入完成。
 2. 在**项目 → 导出**中添加对应平台的预设；如编辑器提示缺少导出模板，安装匹配的模板。
 3. 将 `env.props` 中的 `GodotPreset` 设为预设的准确名称。Windows 示例使用 `Windows`，macOS 示例使用 `mac`；如果预设命名为 `win`，配置中也必须填写 `win`。
-4. 选择导出全部项目资源，并在非资源文件包含过滤器中添加 `*.bank,*.txt,*.br`，确保 FMOD 音频库、`GUIDs.txt` 与压缩的特效曲线一起打包。
+4. 选择导出全部项目资源，并在非资源文件包含过滤器中添加 `*.bank,*.txt`，以打包 FMOD 音频库和 `GUIDs.txt`。中子护盾与汇流的动画数据随 DLL 编译。
 5. 关闭 C# 导出选项中的 **Embed Build Outputs**；Mod 会单独加载资源包旁的 `RegentFX.dll`。
 
 ### 3. 还原依赖并构建

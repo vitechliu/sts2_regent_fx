@@ -12,14 +12,13 @@ public partial class NeutronOrbit : Node2D {
     private const string NativeOrbAtlas="res://animations/ui/combat/orbs/defect_orbs.png";
     internal static async Task PreloadAsync() {
         if (_data == null) {
-            var bytes = VisualAssets.ReadAnimation("orb");
-            _data = await Task.Run(() => VisualAssets.Decode<OrbData>(bytes));
+            _data = await Task.Run(() => VisualAssets.DecodeAnimation<OrbData>("orb"));
         }
         LoadResources();
     }
 
     private static void LoadResources() {
-        _data ??= VisualAssets.Decode<OrbData>(VisualAssets.ReadAnimation("orb"));
+        _data ??= VisualAssets.DecodeAnimation<OrbData>("orb");
         VisualAssets.Texture(NativeOrbAtlas);
         VisualAssets.Texture("res://RegentFX/images/glow.png");
         VisualAssets.Shader("orb");

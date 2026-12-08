@@ -25,13 +25,15 @@ internal static class VisualAssets {
         }
         return value;
     }
-    internal static byte[] ReadAnimation(string name) => Godot.FileAccess.GetFileAsBytes(Root + name + ".json.br");
-
-    internal static T Decode<T>(byte[] bytes) {
-        using var input = new MemoryStream(bytes);
+    internal static T DecodeAnimation<T>(string name) {
+        var resource = $"RegentFX.Animation.{name}.json.br";
+        using var input = typeof(VisualAssets).Assembly.GetManifestResourceStream(resource)
+            ?? throw new InvalidDataException($"Missing embedded animation: {resource}");
         using var unzip = new BrotliStream(input, CompressionMode.Decompress);
-        return JsonSerializer.Deserialize<T>(unzip, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+        return JsonSerializer.Deserialize<T>(unzip, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
+            ?? throw new InvalidDataException($"Empty animation: {resource}");
     }
+
     internal static float Smooth(float x) { x = Mathf.Clamp(x, 0, 1); return x * x * (3 - 2 * x); }
 }
 

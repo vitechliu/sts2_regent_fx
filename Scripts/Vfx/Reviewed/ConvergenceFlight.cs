@@ -10,8 +10,8 @@ public partial class ConvergenceFlight : Node2D {
     private readonly record struct Particle(Vector2 P,float Z,float Angle,float Size,float Stretch,float Alpha,int Index,float Merge);
     private static Data? _data;
     private static Particle[][] _particles=[];
-    private static (Data, Particle[][]) DecodeAnimation(byte[] bytes) {
-        var data = VisualAssets.Decode<Data>(bytes);
+    private static (Data, Particle[][]) DecodeAnimation() {
+        var data = VisualAssets.DecodeAnimation<Data>("convergence");
         var particles = data.Particles.Select(frame => frame.Select(p => new Particle(
             new(p[1].GetSingle(), p[2].GetSingle()), p[3].GetSingle(), p[4].GetSingle(),
             p[5].GetSingle(), p[6].GetSingle(), p[7].GetSingle(), p[8].GetInt32(), p[9].GetSingle()
@@ -22,14 +22,13 @@ public partial class ConvergenceFlight : Node2D {
 
     internal static async Task PreloadAsync() {
         if (_data == null) {
-            var bytes = VisualAssets.ReadAnimation("convergence");
-            (_data, _particles) = await Task.Run(() => DecodeAnimation(bytes));
+            (_data, _particles) = await Task.Run(DecodeAnimation);
         }
         LoadResources();
     }
 
     private static void LoadResources() {
-        if (_data == null) (_data, _particles) = DecodeAnimation(VisualAssets.ReadAnimation("convergence"));
+        if (_data == null) (_data, _particles) = DecodeAnimation();
         VisualAssets.Texture("res://RegentFX/images/star_trail.png");
         VisualAssets.Shader("ribbon-edge");
     }
