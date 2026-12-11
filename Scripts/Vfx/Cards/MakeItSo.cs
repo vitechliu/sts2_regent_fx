@@ -18,7 +18,7 @@ public class MakeItSo : CardFX {
     public override HoldingModes HoldingMode => HoldingModes.None;
     
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
+    public override bool HasOnBeforeDamageTargeted => true;
 
     public override string? VfxScenePath => "res://RegentFX/scenes/vfx/make_it_so.tscn";
     public override string? HitSfxPath => "event:/RegentFx/sfx/make_it_so_2";
@@ -26,8 +26,8 @@ public class MakeItSo : CardFX {
 
     public override bool RemoveHitFx => true;
 
-    public override async Task OnBeforeDamage(AttackCommand command) {
-        Creature? target = command.SingleTarget;
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
+        Creature? target = targets.Count == 1 ? targets[0] : null;
         if (target is null or { IsDead: true } || card == null) return;
         await PlayVfx(card.Owner.Creature, target);
     }

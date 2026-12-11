@@ -58,10 +58,10 @@ public class LunarBlast : CardFX {
     }
     
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
-    public override async Task OnBeforeDamage(AttackCommand command) {
+    public override bool HasOnBeforeDamageTargeted => true;
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
         Creature? owner = card?.Owner.Creature;
-        Creature? target = command.SingleTarget;
+        Creature? target = targets.Count == 1 ? targets[0] : null;
         if (owner == null || target is null or { IsDead: true }) return;
         Vector2? starPos = Entry.StarEffectController?.PopStar(this);
         if (!starPos.HasValue) {

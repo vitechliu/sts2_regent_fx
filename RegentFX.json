@@ -7,6 +7,6 @@
   "has_pck": true,
   "has_dll": true,
   "dependencies": [],
-  "min_game_version": "0.115.0",
+  "min_game_version": "0.103.0",
   "affects_gameplay": false
 }

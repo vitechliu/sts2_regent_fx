@@ -1,3 +1,4 @@
+using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
@@ -7,6 +8,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
@@ -39,11 +41,11 @@ public class Comet : CardFX {
     }
     
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
+    public override bool HasOnBeforeDamageTargeted => true;
     
-    public override async Task OnBeforeDamage(AttackCommand command) {
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
         Creature? owner = card?.Owner.Creature;
-        Creature? target = command.SingleTarget;
+        Creature? target = targets.Count == 1 ? targets[0] : null;
         if (owner == null || target is null or { IsDead: true }) return;
         await PlayVfx(owner, target);
     }
@@ -86,6 +88,15 @@ public class Comet : CardFX {
 
 [HarmonyPatch]
 public static class CometPatch {
+    private static readonly MethodInfo? FromCard108 = AccessTools.Method(
+        typeof(AttackCommand),
+        nameof(AttackCommand.FromCard),
+        [typeof(CardModel), typeof(CardPlay)]);
+    private static readonly MethodInfo? FromCard107 = AccessTools.Method(
+        typeof(AttackCommand),
+        nameof(AttackCommand.FromCard),
+        [typeof(CardModel)]);
+
     [HarmonyPrefix]
     [HarmonyPatch(typeof(MegaCrit.Sts2.Core.Models.Cards.Comet), "OnPlay")]
     public static bool OnPlay(
@@ -105,12 +116,25 @@ public static class CometPatch {
         CardPlay cardPlay) {
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
-        await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue)
-            .FromCard(card, cardPlay)
+        await FromCardCompat(DamageCmd.Attack(card.DynamicVars.Damage.BaseValue), card, cardPlay)
             .Targeting(cardPlay.Target)
             .WithNoAttackerAnim()
             .Execute(choiceContext);
         await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, card.DynamicVars.Weak.BaseValue, card.Owner.Creature, card);
         await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, card.DynamicVars.Vulnerable.BaseValue, card.Owner.Creature, card);
+    }
+
+    private static AttackCommand FromCardCompat(AttackCommand command, CardModel card, CardPlay? cardPlay) {
+        MethodInfo method = FromCard108 ?? FromCard107 ?? throw new MissingMethodException(
+            typeof(AttackCommand).FullName,
+            nameof(AttackCommand.FromCard));
+
+        object?[] args = method.GetParameters().Length == 2
+            ? [card, cardPlay]
+            : [card];
+
+        object? result = method.Invoke(command, args);
+        return result as AttackCommand
+               ?? throw new InvalidOperationException("AttackCommand.FromCard returned an unexpected result type.");
     }
 }

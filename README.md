@@ -46,7 +46,7 @@ Implementations are in [Scripts/Vfx/Cards](Scripts/Vfx/Cards) and [Scripts/Vfx/P
 
 ## Compatibility and known issues
 
-This branch targets **Slay the Spire 2 v0.115.0**. Build it against the matching game DLL.
+The same RegentFX DLL has passed headless card-play tests on **0.111.0** and **0.115.0**. The manifest retains its original minimum game version of **0.103.0**.
 
 Windows and macOS support is recorded in the changelog. The wsdx233 mobile port has limited compatibility, including missing custom audio. Multiplayer allows a local-only installation, but interactions with other mods may still need investigation.
 
