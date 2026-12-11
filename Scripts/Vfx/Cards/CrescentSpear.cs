@@ -31,8 +31,8 @@ public class CrescentSpear: CardFX {
     public override bool HasOnBeforeDamage => true;
     public override async Task OnBeforeDamage(AttackCommand command) {
         Creature? owner = card?.Owner.Creature;
-        Creature? target = command._singleTarget;
-        if (owner == null || target == null) return;
+        Creature? target = command.SingleTarget;
+        if (owner == null || target is null or { IsDead: true }) return;
         await PlayCrescentSpearVfx(owner, target);
     }
     

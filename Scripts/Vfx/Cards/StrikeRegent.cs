@@ -19,8 +19,8 @@ public class StrikeRegent : CardFX {
 
 
     public override async Task OnBeforeDamage(AttackCommand command) {
-        Creature? target = command._singleTarget;
-        if (target == null || command._singleTarget == null) return;
+        Creature? target = command.SingleTarget;
+        if (target is null or { IsDead: true }) return;
         await PlayVfx(target);
     }
     private static async Task PlayVfx(Creature target) {

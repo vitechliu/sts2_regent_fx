@@ -61,8 +61,8 @@ public class LunarBlast : CardFX {
     public override bool HasOnBeforeDamage => true;
     public override async Task OnBeforeDamage(AttackCommand command) {
         Creature? owner = card?.Owner.Creature;
-        Creature? target = command._singleTarget;
-        if (owner == null || target == null || command._singleTarget == null) return;
+        Creature? target = command.SingleTarget;
+        if (owner == null || target is null or { IsDead: true }) return;
         Vector2? starPos = Entry.StarEffectController?.PopStar(this);
         if (!starPos.HasValue) {
             NCreature? ownerNode = NCombatRoom.Instance?.GetCreatureNode(owner);

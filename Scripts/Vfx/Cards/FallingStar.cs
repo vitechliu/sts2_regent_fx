@@ -46,9 +46,9 @@ public class FallingStar : CardFX {
     
     public override async Task OnBeforeDamage(AttackCommand command) {
         Creature? owner = card?.Owner.Creature;
-        Creature? target = command._singleTarget;
-        if (owner == null || target == null || command._singleTarget == null) return;
+        Creature? target = command.SingleTarget;
+        if (owner == null || target is null or { IsDead: true }) return;
         Entry.StarEffectController?.OnPlayCard();
-        await CardVfxUtil.PlayTargetedVfx(this, card.Owner.Creature, target, nameof(FallingStar));
+        await CardVfxUtil.PlayTargetedVfx(this, owner, target, nameof(FallingStar));
     }
 }

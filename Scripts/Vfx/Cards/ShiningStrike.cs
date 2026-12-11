@@ -26,8 +26,8 @@ public class ShiningStrike : CardFX {
     // public override bool RemoveHitFx => true;
 
     public override async Task OnBeforeDamage(AttackCommand command) {
-        Creature? target = command._singleTarget;
-        if (target == null || command._singleTarget == null || card == null) return;
+        Creature? target = command.SingleTarget;
+        if (target is null or { IsDead: true } || card == null) return;
         await PlayVfx(card.Owner.Creature, target);
     }
     private async Task PlayVfx(Creature owner, Creature target) {

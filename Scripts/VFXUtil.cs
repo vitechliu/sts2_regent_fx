@@ -1,5 +1,4 @@
 using Godot;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -186,17 +185,8 @@ public static class VFXUtil {
         }
     }
 
-    //为了兼容103和104
-    public static IReadOnlyList<Creature>? GetHittableEnemiesFromCard(CardModel card) {
-        var combatState = Traverse.Create(card).Property("CombatState").GetValue();
-        if (combatState == null) return null;
-        var enemiesRaw = Traverse.Create(combatState).Property("HittableEnemies").GetValue();
-        if (enemiesRaw is IReadOnlyList<Creature> enemies) {
-            return enemies;
-        }
-        return null;
-    }
-
+    public static IReadOnlyList<Creature>? GetHittableEnemiesFromCard(CardModel card) =>
+        card.CombatState?.HittableEnemies;
 
     public static bool IsCharacterFacingRight(Creature creature) {
         Node2D? body = NCombatRoom.Instance?.GetCreatureNode(creature)?.Body;
@@ -205,17 +195,7 @@ public static class VFXUtil {
     }
     
     public static Vector2? GetCombatSidePos(CardModel card) {
-        var combatState = Traverse.Create(card).Property("CombatState").GetValue();
-        if (combatState == null) return null;
-        //首先反射获取SideCenter
-        var method = Traverse.Create(typeof(VfxCmd)).Method("GetSideCenter", CombatSide.Enemy, combatState);
-        if (method == null) return null;
-        var combatSidePos = method.GetValue();
-        if (combatSidePos is Vector2 pos) {
-            // Entry.Logger.Info("GCSP:" + pos);
-            return pos;
-        }
-        return null;
+        return card.CombatState is { } combatState ? VfxCmd.GetSideCenter(CombatSide.Enemy, combatState) : null;
     }
     
     public static Node2D? PlayOriginalVfx(Vector2 position, string path) {
