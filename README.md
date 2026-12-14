@@ -29,7 +29,7 @@ This feature branch also adds Neutron Aegis's combat-lifetime orbits and Converg
 ## Settings
 
 With RitsuLib installed, open its mod settings interface and select **RegentFX / 万象辉星**.
-The settings interface on game version `0.114` requires [RitsuLib `0.6.16` or later](https://github.com/BAKAOLC/STS2-RitsuLib/releases/tag/v0.6.16). RegentFX can load independently and reads previously saved settings.
+For game version **0.115.0**, use a compatible RitsuLib build to open the settings interface. RegentFX can also load independently and read previously saved settings.
 
 | Setting | Default | Behavior |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Mesugaki_Regent 0.2.0 uses a geometry profile in the same Neutron renderer: radi
 
 ## Compatibility and known issues
 
-The current manifest specifies a minimum game version of **0.103.0**, and the **0.5.1** changelog records compatibility work for **beta 0.111**. This is not a guarantee that every intervening or future game build is compatible. See the [Chinese changelog](CHANGELOG.md) and [English changelog](CHANGELOG_EN.md) for release details; the English changelog currently stops at 0.5.0.
+The same RegentFX DLL has passed headless card-play tests on **0.111.0** and **0.115.0**. The manifest retains its original minimum game version of **0.103.0**.
 
 Windows and macOS support is recorded in the changelog. The wsdx233 mobile port has limited compatibility, including missing custom audio. Multiplayer allows a local-only installation, but interactions with other mods may still need investigation.
 
@@ -118,7 +118,7 @@ cp env.props.example_mac env.props
 | `Sts2DllDir` | Directory containing `sts2.dll`. Verify its actual location. |
 | `Sts2ModDir` | Destination `mods` directory; build output is copied to its `RegentFX` subdirectory. |
 
-The templates contain example paths, not portable defaults. In particular, they set `Sts2DllDir` to `$(Sts2Dir)`; if your `sts2.dll` is in the data directory, change this to `$(Sts2DataDir)`.
+The templates look for both DLLs in `$(Sts2DataDir)`. To build against an archived 0.115.0 DLL, set `Sts2DllDir` to its directory.
 
 `env.props` is ignored by Git and should remain local.
 

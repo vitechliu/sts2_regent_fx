@@ -18,10 +18,10 @@ public class WroughtInWar : CardFX {
     public override string? VfxScenePath => "res://RegentFX/scenes/vfx/wrought_in_war.tscn";
 
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
-    public override async Task OnBeforeDamage(AttackCommand command) {
-        Creature? target = command._singleTarget;
-        if (target == null) return;
+    public override bool HasOnBeforeDamageTargeted => true;
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
+        Creature? target = targets.Count == 1 ? targets[0] : null;
+        if (target is null or { IsDead: true }) return;
         await PlayVfx(target);
     }
     

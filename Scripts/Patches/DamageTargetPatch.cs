@@ -54,7 +54,11 @@ public static class DamageTargetPatch {
         MethodBase __originalMethod,
         ref Task<IEnumerable<DamageResult>> __result) {
 
-        if (_invokingDamage || __5 == null || __args[1] == null || __args[4] is Creature { IsDead: true }) {
+        if (_invokingDamage) {
+            _invokingDamage = false;
+            return true;
+        }
+        if (__5 == null || __args[1] == null || __args[4] is Creature { IsDead: true }) {
             return true;
         }
 

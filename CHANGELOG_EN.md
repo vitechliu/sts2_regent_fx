@@ -10,6 +10,9 @@ Mainly used to provide a mod setting interface for adjusting parameters
 
 **Changelog**
 
+**0.5.4**
+- Updated for game version 0.115.0. Fixed target lookup for Regent attacks such as Strike, Guiding Star, and Comet while retaining the older damage API. Card plays were tested on 0.111.0 and 0.115.0.
+
 **0.5.0**
 - Added vfx to cards and abilities:[Shining Strike], [Solar Strike], [Comet], [Supermassive], and [Radiate]
 - Fixed the bug where the [Pillar Of Creation] effect was also triggered when other players generated cards

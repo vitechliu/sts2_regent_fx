@@ -41,13 +41,13 @@ public class Comet : CardFX {
     }
     
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
+    public override bool HasOnBeforeDamageTargeted => true;
     
-    public override async Task OnBeforeDamage(AttackCommand command) {
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
         Creature? owner = card?.Owner.Creature;
-        Creature? target = command._singleTarget;
-        if (owner == null || target == null || command._singleTarget == null) return;
-        await PlayVfx(card.Owner.Creature, target);
+        Creature? target = targets.Count == 1 ? targets[0] : null;
+        if (owner == null || target is null or { IsDead: true }) return;
+        await PlayVfx(owner, target);
     }
 
     private async Task PlayVfx(Creature owner, Creature target) {

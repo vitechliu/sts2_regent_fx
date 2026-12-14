@@ -13,14 +13,14 @@ public class StrikeRegent : CardFX {
     public override HoldingModes HoldingMode => HoldingModes.None;
     
     public override bool UseV2Patch => true;
-    public override bool HasOnBeforeDamage => true;
+    public override bool HasOnBeforeDamageTargeted => true;
     public override string? ChangeHitFx => "vfx/vfx_starry_impact";
     public override bool ShouldDisableRegentWeaponSFX => false;
 
 
-    public override async Task OnBeforeDamage(AttackCommand command) {
-        Creature? target = command._singleTarget;
-        if (target == null || command._singleTarget == null) return;
+    public override async Task OnBeforeDamage(AttackCommand command, IReadOnlyList<Creature> targets) {
+        Creature? target = targets.Count == 1 ? targets[0] : null;
+        if (target is null or { IsDead: true }) return;
         await PlayVfx(target);
     }
     private static async Task PlayVfx(Creature target) {
