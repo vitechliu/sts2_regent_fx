@@ -17,7 +17,7 @@
   <Import Project="env.props" Condition="Exists('env.props')" />
 
   <ItemGroup>
-    <EmbeddedResource Include="AnimationData/orb.json.br;AnimationData/convergence.json.br"
+    <EmbeddedResource Include="AnimationData/orb.json.br;AnimationData/convergence.json.br;AnimationData/flat-motion.json.br"
                       LogicalName="RegentFX.Animation.%(Filename)%(Extension)" />
     <Reference Include="sts2">
       <HintPath>$(Sts2DllDir)\sts2.dll</HintPath>

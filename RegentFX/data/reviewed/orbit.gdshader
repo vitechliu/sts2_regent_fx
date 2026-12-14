@@ -9,7 +9,7 @@ uniform int own_ball;
 varying vec2 point;
 void vertex(){ point=VERTEX; sword_world=(MODEL_MATRIX*vec4(VERTEX,0.0,1.0)).xy; }
 void fragment(){
-    // UV.y carries continuous depth. The complete sphere and its attachment
+    // UV.y is a layer ID or the cut across a seam. The complete sphere and its attachment
     // change the character layer together, including the half-pixel edge.
     float side=step(0.0,UV.y);
     vec4 owner=balls[own_ball];
