@@ -88,7 +88,7 @@ internal static class EffectPreloader {
         // A missing optional effect must not prevent the game from entering a run.
         foreach (var load in new Func<Task>[] {
             NeutronOrbit.PreloadAsync, ConvergenceFlight.PreloadAsync,
-            DecisionsGalaxy.PreloadAsync
+            DecisionsGalaxy.PreloadAsync, BulwarkAssets.PreloadAsync
         }) {
             try {
                 await load();
