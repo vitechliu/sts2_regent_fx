@@ -86,7 +86,10 @@ internal static class EffectPreloader {
             Entry.ModSceneCache[path] = scene;
         }
         // A missing optional effect must not prevent the game from entering a run.
-        foreach (var load in new Func<Task>[] { NeutronOrbit.PreloadAsync, ConvergenceFlight.PreloadAsync }) {
+        foreach (var load in new Func<Task>[] {
+            NeutronOrbit.PreloadAsync, ConvergenceFlight.PreloadAsync,
+            DecisionsGalaxy.PreloadAsync
+        }) {
             try {
                 await load();
             } catch (Exception ex) {
