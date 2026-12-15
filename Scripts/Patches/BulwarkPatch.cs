@@ -1,9 +1,8 @@
 using MegaCrit.Sts2.Core.Helpers;
 using Godot;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
-using MegaCrit.Sts2.Core.Nodes.Vfx;
 using RegentFX.Scripts.Vfx.Reviewed;
 using Native = MegaCrit.Sts2.Core.Models.Cards;
 
@@ -21,10 +20,14 @@ public static class BulwarkPatch {
             return;
         BulwarkWall? wall = null;
         try {
-            // Snapshot the largest existing sword before the current forge.
-            // Never forecast this cast's forge gain or subscribe to Forge to
-            // resize it later. Use the 20-damage size if no sword exists.
-            float damage = actor.GetChildren().OfType<NSovereignBladeVfx>().Where(s => !s.IsQueuedForDeletion()).Select(s => s.Card.DynamicVars.Damage.IntValue).DefaultIfEmpty(20).Max();
+            // Match ForgeCmd's pre-forge check. A later forge can recreate the
+            // visual of an exhausted blade, so scene nodes are not authoritative.
+            int damage = __instance.Owner.PlayerCombatState!.AllCards
+                .OfType<Native.SovereignBlade>()
+                .Where(s => !s.IsDupe && s.Pile?.Type != PileType.Exhaust)
+                .Select(s => s.DynamicVars.Damage.IntValue)
+                .DefaultIfEmpty(20)
+                .Max();
             wall = new BulwarkWall {
                 Name = "BulwarkWall"
             };

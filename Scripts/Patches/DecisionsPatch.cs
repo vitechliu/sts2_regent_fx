@@ -25,14 +25,13 @@ public static class DecisionsPatch {
         internal CardModel[] Options = [];
         internal CardModel? Selected;
         internal int Attempts, Activations;
-        internal bool Selecting, Finished;
-        internal int Expected => Source.DynamicVars["Repeat"].IntValue;
+        internal bool Selecting, Finished, IsFinalPlay;
     }
 
-    internal sealed class AutoScope(Session session, CardModel card) {
+    internal sealed class AutoScope(Session session, CardModel? card) {
         internal readonly Session Session = session;
-        internal readonly CardModel Card = card;
-        internal bool Observed;
+        internal readonly CardModel? Card = card;
+        internal int LastPlayIndex = -1;
     }
 
     private static readonly AsyncLocal<Session?> Current = new();
@@ -139,11 +138,18 @@ public static class DecisionsPatch {
     private static void BeginAuto(CardModel card, out AutoScope? __state) {
         __state = Auto.Value;
         var session = Current.Value;
-        // Nested calls from the selected skill do not count as Decisions'
-        // own three plays. Their inherited scope is already occupied.
-        if (session == null || session.Finished || !ReferenceEquals(session.Selected, card) || Auto.Value?.Session == session)
+        if (session == null || session.Finished)
+            return;
+        // A nested AutoPlay has its own replay indices, even for the same card.
+        // Mask the outer scope until the finalizer restores it.
+        if (__state?.Session == session) {
+            Auto.Value = new AutoScope(session, null);
+            return;
+        }
+        if (!ReferenceEquals(session.Selected, card))
             return;
         session.Attempts++;
+        session.IsFinalPlay = false;
         Auto.Value = new AutoScope(session, card);
     }
 
@@ -152,15 +158,18 @@ public static class DecisionsPatch {
     [HarmonyPostfix, HarmonyPatch(typeof(CombatHistory), nameof(CombatHistory.CardPlayStarted))]
     private static void ActualPlay(CardPlay cardPlay) {
         var scope = Auto.Value;
-        if (scope == null || scope.Observed || !cardPlay.IsAutoPlay || !ReferenceEquals(scope.Card, cardPlay.Card))
+        if (scope == null || !cardPlay.IsAutoPlay || !ReferenceEquals(scope.Card, cardPlay.Card)
+            || cardPlay.PlayIndex <= scope.LastPlayIndex)
             return;
-        scope.Observed = true;
+        scope.LastPlayIndex = cardPlay.PlayIndex;
         Safe(() => {
             var session = scope.Session;
             session.Activations++;
-            bool last = cardPlay.Card is not Native && session.Attempts >= session.Expected;
+            // Each AutoPlay can produce multiple CardPlayStarted events via Replay.
+            session.IsFinalPlay = cardPlay.IsLastInSeries && session.Attempts >= session.Source.DynamicVars["Repeat"].IntValue;
+            bool last = cardPlay.Card is not Native && session.IsFinalPlay;
             for (var parent = session.Parent; parent != null; parent = parent.Parent)
-                last &= parent.Attempts >= parent.Expected;
+                last &= parent.IsFinalPlay;
             session.View.Activate(session, last);
         });
     }

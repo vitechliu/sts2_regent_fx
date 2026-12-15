@@ -219,7 +219,8 @@ public partial class DecisionsGalaxy : Node2D {
         }
 
         if (ShowingOptions && OptionCount > 0) {
-            _actorMask ??= new DecisionsActorMask(this, _actor.Visuals);
+            // FormVfx and the rear neutron layer are siblings of the body.
+            _actorMask ??= new DecisionsActorMask(this, _actor.Body);
             _actorMask.Update(transform, scale, _age);
             foreach (var planet in _planets)
                 planet.SetActorMask(_actorMask);
