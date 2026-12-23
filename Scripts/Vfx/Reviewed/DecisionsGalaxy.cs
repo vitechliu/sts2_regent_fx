@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Multiplayer.Game.PeerInput;
 using MegaCrit.Sts2.Core.Runs;
 using RegentFX.Scripts.Patches;
+using RegentFX.ThirdParty.Audio;
 
 namespace RegentFX.Scripts.Vfx.Reviewed;
 
@@ -63,9 +64,14 @@ public partial class DecisionsGalaxy : Node2D {
     private DecisionsMaterial _material = null !;
     private DecisionsActorMask? _actorMask;
     private readonly List<DecisionsPlanet> _planets = [];
+    private const string OpenSfxPath = "event:/RegentFx/sfx/cards/decisions_open";
+    private const string LoopSfxPath = "event:/RegentFx/sfx/cards/decisions_loop";
+    private const string ActivateSfxPath = "event:/RegentFx/sfx/cards/decisions_activate";
+    private const string CloseSfxPath = "event:/RegentFx/sfx/cards/decisions_close";
     private float _age, _optionsAt = float.PositiveInfinity, _lastFlash = -100, _exitAt = float.PositiveInfinity, _hideOptionsAt = float.PositiveInfinity;
     private int _selected = -1, _renderFrame = -1;
-    private bool _confirmed;
+    private bool _confirmed, _loopStarted, _closePlayed;
+    private FmodEventHandle? _loopSfx;
     public float Age => _age;
     public int OptionCount => _session?.Options.Length ?? 0;
     public int SelectedIndex => _selected;
@@ -120,6 +126,7 @@ public partial class DecisionsGalaxy : Node2D {
     internal void Begin(DecisionsPatch.Session session) {
         if (session.Parent == null) {
             _session = session;
+            FmodLite.Play(OpenSfxPath);
             return;
         }
 
@@ -149,6 +156,7 @@ public partial class DecisionsGalaxy : Node2D {
     internal void Activate(DecisionsPatch.Session session, bool last) {
         if (!GodotObject.IsInstanceValid(this) || IsQueuedForDeletion())
             return;
+        FmodLite.Play(ActivateSfxPath);
         if (_session != session) {
             _session = session;
             _optionsAt = _age - 1f;
@@ -207,6 +215,18 @@ public partial class DecisionsGalaxy : Node2D {
             return;
         }
 
+        if (!_loopStarted && !_closePlayed && ShowingOptions && OptionCount > 0 && _age - _optionsAt >= .12f) {
+            _loopStarted = true;
+            if (!Setting.DisableModSounds)
+                _loopSfx = FmodLite.CreateEvent(LoopSfxPath);
+        }
+
+        if (!_closePlayed && _age >= _exitAt) {
+            _closePlayed = true;
+            StopLoopSfx(allowFadeOut: true);
+            FmodLite.Play(CloseSfxPath);
+        }
+
         UpdateRearOrder();
         float scale = MathF.Abs(_actor.Visuals.Scale.X), growth = .23f + .77f * (1 - MathF.Pow(1 - Mathf.Clamp(_age / .7f, 0, 1), 3));
         float opacity = VisualAssets.Smooth(_age / .16f) * (1 - VisualAssets.Smooth((_age - _exitAt) / .53f));
@@ -252,7 +272,16 @@ public partial class DecisionsGalaxy : Node2D {
         }
     }
 
+    private void StopLoopSfx(bool allowFadeOut) {
+        if (_loopSfx == null)
+            return;
+        _loopSfx.Stop(allowFadeOut);
+        _loopSfx.Release();
+        _loopSfx = null;
+    }
+
     public override void _ExitTree() {
+        StopLoopSfx(allowFadeOut: true);
         if (_hover != null) {
             _hover.HoverChanged -= OnHover;
             _hover = null;

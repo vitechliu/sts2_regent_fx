@@ -13,9 +13,14 @@
 {bfa231d3-c7a0-4395-bb21-4afdf4149043} bus:/master/sfx_ducking_big
 {96f33783-efbc-44b5-80c0-f4a060ec07bb} event:/RegentFx/sfx/cards/alignment
 {d1d6b319-8f50-465c-a475-bb7bcb920f55} event:/RegentFx/sfx/cards/big_bang
+{7583e6eb-3b61-4be1-a808-5119310b1215} event:/RegentFx/sfx/cards/bulwark
 {48ada2fd-e816-4ad2-b65b-c7d5b2dd567b} event:/RegentFx/sfx/cards/comet
 {43bef984-d9e8-4b18-a66c-bf9eb277e143} event:/RegentFx/sfx/cards/convergence
 {d46e423d-2761-4330-853c-083308e1858f} event:/RegentFx/sfx/cards/crescent_spear
+{de370350-4775-40cb-937a-c543517143f2} event:/RegentFx/sfx/cards/decisions_activate
+{271b13f4-a02b-42d3-affe-6398aa129b22} event:/RegentFx/sfx/cards/decisions_close
+{ad2d2e92-d13c-47da-8fc1-c28c1d0739ca} event:/RegentFx/sfx/cards/decisions_loop
+{c0fb93d1-066e-4640-9922-fa842c7ba023} event:/RegentFx/sfx/cards/decisions_open
 {2a03f36f-da8f-4fc5-be42-2632a9ac3579} event:/RegentFx/sfx/cards/dying_star
 {b7810ec0-ab49-492c-8f34-078496e11256} event:/RegentFx/sfx/cards/falling_star
 {92e0aa4d-959e-42d3-bb86-6989a7de1b3d} event:/RegentFx/sfx/cards/glow
