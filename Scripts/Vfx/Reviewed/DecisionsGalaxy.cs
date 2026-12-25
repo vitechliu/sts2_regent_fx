@@ -200,6 +200,8 @@ public partial class DecisionsGalaxy : Node2D {
     }
 
     public override void _Process(double delta) {
+        if (IsQueuedForDeletion())
+            return;
         try {
             ProcessVisual(delta);
         } catch (Exception e) {

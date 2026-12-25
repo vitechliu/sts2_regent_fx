@@ -66,6 +66,7 @@ public partial class ConvergenceFlight : Node2D {
     }
     private static Vector2 Point(int i,float time){float at=MathF.Max(0,time)*240;int n=Math.Min(_data!.Paths[i].Length-2,(int)at);var a=_data.Paths[i][n];var b=_data.Paths[i][n+1];float f=at-n;return new(Mathf.Lerp(a[0],b[0],f),Mathf.Lerp(a[1],b[1],f));}
     public override void _Process(double delta){
+        if (IsQueuedForDeletion()) return;
         _age+=(float)delta;if(_age>=2.5f||!GodotObject.IsInstanceValid(_actor)||!_actor.IsInsideTree()||_actor.Entity.IsDead||!Setting.CanShowEffects(_actor.Entity.Player)||!Setting.ToggleEnabled(ToggleKey)){QueueFree();return;}
         UpdateAnchor();foreach(var layer in _layers)layer.GlobalTransform=_transform;
         float at=_age*240;int idx=Math.Min(_data!.Clock.Length-2,(int)at);float time=Mathf.Lerp(_data.Clock[idx],_data.Clock[idx+1],at-idx);

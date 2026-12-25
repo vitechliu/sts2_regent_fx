@@ -101,6 +101,7 @@ public partial class NeutronOrbit : Node2D {
         }
     }
     public override void _Process(double delta) {
+        if (IsQueuedForDeletion()) return;
         if(!GodotObject.IsInstanceValid(_actor)||!_actor.IsInsideTree()||_actor.Entity.IsDead||NCombatRoom.Instance==null||!MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsInProgress){QueueFree();return;}
         bool enabled=Setting.CanShowEffects(_actor.Entity.Player) && Setting.ToggleEnabled(ToggleKey);
         foreach(var layer in _layers)layer.Visible=enabled;

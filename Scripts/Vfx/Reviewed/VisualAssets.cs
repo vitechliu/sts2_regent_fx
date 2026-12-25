@@ -4,16 +4,16 @@ using Godot;
 
 namespace RegentFX.Scripts.Vfx.Reviewed;
 
-// Immutable resources are shared for the whole mod session. No file IO in _Process.
+// 原版纹理可能与游戏缓存共享同一对象，切换房间后需检查其有效性。
 internal static class VisualAssets {
     internal const string Root = "res://RegentFX/data/reviewed/";
     private static readonly Dictionary<string, Texture2D> Textures = [];
     private static readonly Dictionary<string, Shader> Shaders = [];
     internal static Texture2D Texture(string name) {
-        if (!Textures.TryGetValue(name, out var value)) {
+        if (!Textures.TryGetValue(name, out var value) || !GodotObject.IsInstanceValid(value)) {
             value = ResourceLoader.Load<Texture2D>(name.StartsWith("res://") ? name : Root + name);
             if(value==null)throw new InvalidDataException("Missing Regent texture: "+name);
-            Textures.Add(name,value);
+            Textures[name] = value;
         }
         return value;
     }

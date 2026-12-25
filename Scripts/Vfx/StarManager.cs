@@ -10,34 +10,12 @@ namespace RegentFX.Scripts.Vfx;
 /// </summary>
 public static class StarManager
 {
-    private const string StarScenePath = "res://RegentFX/scenes/Star.tscn";
-    private static PackedScene? _cachedScene;
-
-    /// <summary>
-    /// 获取星星场景（带缓存）
-    /// </summary>
-    private static PackedScene GetStarScene()
-    {
-        if (_cachedScene == null)
-        {
-            _cachedScene = GD.Load<PackedScene>(StarScenePath);
-            if (_cachedScene == null)
-            {
-                GD.PushError($"[StarManager] Failed to load star scene: {StarScenePath}");
-            }
-        }
-        return _cachedScene!;
-    }
-
     /// <summary>
     /// 在指定位置生成单个星星
     /// </summary>
     public static Star? SpawnStar(Vector2 position, Node? parent = null)
     {
-        var scene = GetStarScene();
-        if (scene == null) return null;
-
-        var star = scene.Instantiate<Star>();
+        var star = Star.Create();
         if (star == null)
         {
             GD.PushError("[StarManager] Failed to instantiate star");

@@ -67,6 +67,8 @@ internal static class EffectPreloader {
             paths.UnionWith(effect.AssetPaths);
         }
 
+        // 原版场景由游戏按房间或对局释放，不能进入跨对局的 Mod 缓存。
+        paths.RemoveWhere(path => !path.StartsWith("res://RegentFX/", StringComparison.Ordinal));
         Entry.Logger.Info($"Preloading {paths.Count} RegentFX scenes");
         foreach (var path in paths) {
             if (Entry.ModSceneCache.ContainsKey(path)) continue;
