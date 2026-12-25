@@ -10,8 +10,17 @@ Mainly used to provide a mod setting interface for adjusting parameters
 
 **Changelog**
 
+**0.6.0**
+- Added visual effects for cards and powers including [Seeking Edge], [Bulwark], [Decisions, Decisions], [Neutron Aegis], and [Convergence]. A big thanks to @page for joining the team!
+- Teammates' effects now display correctly in multiplayer. Added “Show Teammate Effects” to the RitsuLib settings, enabled by default.
+- Reduced VRAM usage and reworked 12 visual effects for better performance.
+- Added separate sounds for [Radiate]'s charge-up and each pulse. Rebalanced sound levels across the mod. Fixed an issue where [Crescent Spear]'s impact sound was cut short and [Lunar Blast]'s hit sound played twice.
+- Fixed background display issues in several boss fights, including the fight against Vantom.
+- The effects of [Black Hole] and [Pillar of Creation] now follow their owners. [Pillar of Creation] flashes only when the power triggers.
+- Made changes that may prevent crashes before the main menu appears on systems with limited VRAM. If the game still crashes on startup, try turning off “Preload Cache” in the settings.
+
 **0.5.4**
-- Updated for game version 0.115.0. Fixed target lookup for Regent attacks such as Strike, Guiding Star, and Comet while retaining the older damage API. Card plays were tested on 0.111.0 and 0.115.0.
+- Updated for game version 0.115.0.
 
 **0.5.0**
 - Added vfx to cards and abilities:[Shining Strike], [Solar Strike], [Comet], [Supermassive], and [Radiate]
