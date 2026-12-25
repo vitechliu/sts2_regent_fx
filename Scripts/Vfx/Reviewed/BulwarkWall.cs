@@ -75,7 +75,18 @@ public partial class BulwarkWall : Node2D {
             }
 
         ProcessPriority = 101;
-        _surface = BulwarkBladeSurface.Get(room);
+        // 返回主菜单会释放原版场景。每次出牌从当前对局取一次，剑身和火焰共用临时实例。
+        var scene = VFXUtil.GenVFXNode(BulwarkAssets.NativeScene);
+        try {
+            BuildWall(actor, room, scene);
+        } finally {
+            scene.Free();
+        }
+        Update(0);
+    }
+
+    private void BuildWall(NCreature actor, NCombatRoom room, Node scene) {
+        _surface = BulwarkBladeSurface.Get(room, scene);
         _surface.Acquire();
         _blade = _surface.View.GetTexture();
         room.BackCombatVfxContainer.AddChildSafely(_floor);
@@ -107,7 +118,7 @@ public partial class BulwarkWall : Node2D {
             slot.Material.SetShaderParameter("socket", _socketTiles[sword.Id]);
         }
 
-        AddFire();
+        AddFire(scene);
         AddParticle("spark", 10);
         AddStatic("wall", 2);
         AddStatic("wall", 3);
@@ -120,7 +131,6 @@ public partial class BulwarkWall : Node2D {
         AddParticle("smoke", 8);
         AddParticle("star", 11, true);
         AddParticle("speck", 9, true);
-        Update(0);
     }
 
     private Batch Add(string name, int mode, float[][][] quads, Texture2D? texture = null, Node? parent = null, bool add = false, int capacity = 0) {
@@ -164,7 +174,7 @@ public partial class BulwarkWall : Node2D {
             b.Material.SetShaderParameter("tint", new Color(.32f, .68f, 1));
     }
 
-    private void AddFire() {
+    private void AddFire(Node scene) {
         _fireView = new SubViewport {
             Size = new(147, 306),
             TransparentBg = true,
@@ -178,14 +188,12 @@ public partial class BulwarkWall : Node2D {
             Transform = new(new(.199929491f, .005308178f), new(-.005308178f, .199929491f), new(76.492039f, 234.929615f))
         };
         _fireView.AddChildSafely(host);
-        var scene = BulwarkAssets.Scene!.Instantiate();
         foreach (var name in new[] {
             "SpawnFlamesBack",
             "SpawnFlames"
-        }
-
-        ) {
-            var original = scene.GetNode<GpuParticles2D>(BulwarkAssets.Container + name);
+        }) {
+            var original = scene.GetNodeOrNull<GpuParticles2D>(BulwarkAssets.Container + name)
+                ?? throw new InvalidDataException($"君王之剑缺少火焰节点 {name}");
             // Native particle parameters/material/texture, with the simulation on
             // the same process clock as the moving blade (not the render clock).
             var node = new CpuParticles2D();
@@ -223,7 +231,6 @@ public partial class BulwarkWall : Node2D {
             _flames.Add(node);
         }
 
-        scene.Free();
         foreach (var sword in _form.Sword) {
             var rect = _atlas.BladeRect;
             float ratio = (_atlas.BladeTip - _atlas.BladeBase) / 182;
@@ -403,6 +410,9 @@ public partial class BulwarkWall : Node2D {
     }
 
     public override void _Process(double delta) {
+        // 初始化失败时 QueueFree 要到帧末才生效，不能再访问未创建的粒子。
+        if (IsQueuedForDeletion())
+            return;
         if (!GodotObject.IsInstanceValid(_actor) || !_actor.IsInsideTree() || _actor.Entity.IsDead || !Setting.CanShowEffects(_actor.Entity.Player) || !MegaCrit.Sts2.Core.Combat.CombatManager.Instance.IsInProgress || !Setting.ToggleEnabled(Toggle)) {
             QueueFree();
             return;

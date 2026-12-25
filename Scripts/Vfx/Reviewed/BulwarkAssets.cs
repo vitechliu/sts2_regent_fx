@@ -67,7 +67,6 @@ internal static class BulwarkAssets {
 
     internal static Stencil[]? Stencils;
     internal static Data? Geometry;
-    internal static PackedScene? Scene;
     internal static ImageTexture? Hull;
     internal static readonly Dictionary<string, string> Sprites = new() {
         ["dot"] = "res://images/vfx/dot.png",
@@ -92,7 +91,6 @@ internal static class BulwarkAssets {
 
     internal static void Preload() {
         DecodeAnimation();
-        Scene ??= ResourceLoader.Load<PackedScene>(NativeScene);
         VisualAssets.Texture("bulwark-hilts.png");
         VisualAssets.Shader("bulwark");
         VisualAssets.Shader("bulwark-add");
@@ -157,14 +155,21 @@ internal partial class BulwarkBladeSurface : Node {
             View.RenderTargetUpdateMode = SubViewport.UpdateMode.Disabled;
     }
 
-    internal static BulwarkBladeSurface Get(Node room) {
-        if (_current?.TryGetTarget(out var value) == true && GodotObject.IsInstanceValid(value) && value.GetParent() == room)
+    internal static BulwarkBladeSurface Get(Node room, Node scene) {
+        if (_current?.TryGetTarget(out var value) == true && GodotObject.IsInstanceValid(value) &&
+            !value.IsQueuedForDeletion() && value.GetParent() == room)
             return value;
-        BulwarkAssets.Preload();
         value = new() {
             Name = "BulwarkSharedNativeBlade"
         };
-        room.AddChildSafely(value);
+        // 在加入场景树前完成初始化，让失败能直接返回出牌补丁，避免缓存空白剑身。
+        try {
+            value.Initialize(scene);
+            room.AddChildSafely(value);
+        } catch {
+            value.Free();
+            throw;
+        }
         _current = new(value);
         return value;
     }
@@ -174,7 +179,7 @@ internal partial class BulwarkBladeSurface : Node {
             QueueFree();
     }
 
-    public override void _Ready() {
+    private void Initialize(Node scene) {
         View = new SubViewport {
             Size = new(96, 246),
             TransparentBg = true,
@@ -187,21 +192,17 @@ internal partial class BulwarkBladeSurface : Node {
             Position = new(48, 262.5f)
         };
         View.AddChildSafely(host);
-        using var scene = BulwarkAssets.Scene!.Instantiate();
         foreach (var name in new[] {
             "Blade",
             "SteppedFireMix",
             "Blade2",
             "YellowDots",
             "BladeOutline2"
-        }
-
-        ) {
-            var node = scene.GetNode<Node>(BulwarkAssets.Container + name);
+        }) {
+            var node = scene.GetNodeOrNull<Node>(BulwarkAssets.Container + name)
+                ?? throw new InvalidDataException($"君王之剑缺少剑身节点 {name}");
             node.GetParent().RemoveChild(node);
             host.AddChildSafely(node);
         }
-
-        scene.Free();
     }
 }
