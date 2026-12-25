@@ -6,7 +6,7 @@
 
 Regent FX Omnistar (万象辉星) is a visual and audio enhancement mod
 
-Created by **Vitech, SSSuika, and Margaritana**. 
+Created by **Vitech, SSSuika, Page and Margaritana**. 
 
 ### Temp notes
 
@@ -172,7 +172,7 @@ Keep commits focused; existing subjects commonly use `feat:` or `fix:`. Keep gen
 
 Report problems through the repository's issue tracker or the [Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3747497501). Include your game version and branch, RegentFX version, operating system, other enabled mods, reproduction steps, and `godot.log`. Screenshots or videos help with visual issues. Community QQ group: **1042906424**.
 
-- Thanks to **SSSuika** and **Margaritana** for joining the project.
+- Thanks to **SSSuika**, **Page** and **Margaritana** for joining the project.
 - Thanks to the **水产品交流群** community and its group owner **Reme** for their support.
 - Thanks to **OLC** for technical guidance and **Dior** for their support.
 - Thanks to **Nitablade, Gk, Cany0udance, Vex'd**, and the other Discord community members for their encouragement and support.
