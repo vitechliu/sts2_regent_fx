@@ -4,6 +4,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using RegentFX.Scripts.Vfx.Reviewed;
+using RegentFX.ThirdParty.Audio;
 using Native = MegaCrit.Sts2.Core.Models.Cards;
 
 namespace RegentFX.Scripts.Patches;
@@ -33,6 +34,7 @@ public static class BulwarkPatch {
             };
             room.AddChildSafely(wall);
             wall.Initialize(actor, room, damage);
+            FmodLite.Play("event:/RegentFx/sfx/cards/bulwark");
             // Keep every native sword, its eye and its own forge/attack animation in the original layer.
         } catch (Exception e) {
             if (wall != null && GodotObject.IsInstanceValid(wall))
